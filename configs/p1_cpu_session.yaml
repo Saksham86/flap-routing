@@ -1,0 +1,22 @@
+# P1 edge cost model for P3b: laptop CPU (i5-12500H), fp32, batch 1, the router ladder.
+# Each (round, variant) is a fresh scripts/p1_profile.py process with configs/p1_profile_cpu.yaml.
+# Expected duration: about 40-60 min. Keep the laptop on mains power and otherwise idle.
+phase: p1
+run_name: cpu_session
+seed: 0
+paths:
+  results_root: ${QACR_RESULTS_ROOT:-results}
+
+profile_config: configs/p1_profile_cpu.yaml
+plans_dir: results/p1/20261021-125817_flap_taskcal/plans
+variants: [none_0.00, flaptask_0.10, flaptask_0.20, flaptask_0.35]
+rounds: 2                     # forward then reverse: v0 is measured first and last
+require_ac_power: true
+threads: null                 # torch default
+drift_tolerance: 0.10         # max relative spread between rounds for a VALID session
+
+profile:
+  prompt_lens: [32, 64, 128, 256, 512, 1024]   # MC prompts: median 53, mean 75, max 1026 tokens
+  gen_tokens: 32
+  warmup: 1
+  reps: 3

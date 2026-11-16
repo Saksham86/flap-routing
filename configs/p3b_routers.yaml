@@ -1,0 +1,80 @@
+# P3b: pre-registered router re-run (notes/p3b_preregistration.md). CPU only; runs on the laptop, so the router
+# overhead is measured on the edge device. Same ladder and outcome runs as P3 run 1.
+phase: p3
+run_name: routers_p3b
+seed: 0
+evaluate_test: true
+bootstrap: 10000
+
+paths:
+  results_root: ${QACR_RESULTS_ROOT:-results}
+
+embedding_cache_dir: ${QACR_DRIVE_ROOT:-.cache}/p3b
+
+encoders:
+  minilm:
+    kind: minilm
+    name: sentence-transformers/all-MiniLM-L6-v2
+    revision: null
+  token_embedding:            # the served model's own input-embedding table (resident in deployment)
+    kind: token_embedding
+    name: HuggingFaceTB/SmolLM2-1.7B
+    revision: null
+    pca: 128                  # fitted on the train split only
+
+feature_sets:                 # chosen on val by the paired estimators
+  minilm: [minilm]
+  token_embedding: [token_embedding]
+  both: [minilm, token_embedding]
+
+outcomes:
+  trainval:                   # notebook cell 7c runs, imported into results/p2/
+    v0: results/p2/p3_trainval_v0
+    flaptask_0.10: results/p2/p3_trainval_flaptask_0.10
+    flaptask_0.20: results/p2/p3_trainval_flaptask_0.20
+    flaptask_0.35: results/p2/p3_trainval_flaptask_0.35
+  test:
+    v0: results/p2/20261021-105141_outcomes
+    flaptask_0.10: results/p2/20261021-140540_outcomes
+    flaptask_0.20: results/p2/20261021-132342_outcomes
+    flaptask_0.35: results/p2/20261021-134247_outcomes
+
+variant_profile_names:
+  v0: none_0.00
+  flaptask_0.10: flaptask_0.10
+  flaptask_0.20: flaptask_0.20
+  flaptask_0.35: flaptask_0.35
+
+primary_cost_model: CPU_laptop
+primary_router: paired_hier
+
+profiles:
+  CPU_laptop:
+    dir: null                 # set to the merged run dir written by scripts/p1_cpu_session.py
+  T4_GPU:
+    dir: results/p1/20261019-144738_flap_sweep
+    per_variant_dirs:
+      flaptask_0.10: results/p1/20261021-125817_flap_taskcal
+      flaptask_0.20: results/p1/20261021-125817_flap_taskcal
+      flaptask_0.35: results/p1/20261021-125817_flap_taskcal
+
+param_ratio:
+  base: T4_GPU                # reference only: cost proportional to parameter count
+
+lambda_grid: [-3, 1, 81]
+
+paired:
+  prior_alpha: 1.0
+  task_C: 1.0
+  ridge_alpha: [1.0, 10.0, 100.0, 1000.0, 10000.0, null]   # null = no residual (prior only)
+  knn_k: [20, 50, 100, 200]
+  knn_shrink: 10.0
+
+run1_routers:                 # the run-1 estimators and grids, refitted on the MC population
+  feature_set: minilm
+  platt: true
+  logreg_C: [0.01, 0.1, 1.0]
+  knn_k: [10, 20, 50, 100]
+  mlp_hidden: 128
+  mlp_alpha: [0.001, 0.1]
+  mlp_seeds: [0, 1, 2, 3, 4]

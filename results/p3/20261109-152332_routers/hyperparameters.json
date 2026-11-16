@@ -1,0 +1,5 @@
+{
+  "logreg_C": 0.01,
+  "knn_k": 100,
+  "mlp_alpha": 0.1
+}

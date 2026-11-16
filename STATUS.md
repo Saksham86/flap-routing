@@ -1,26 +1,46 @@
 # STATUS
 
-_Last updated: 2026-10-13_
+_Last updated: 2026-11-17_
 
 ## Phase overview
-| Phase | State | Exit criterion met? | GPU-h used |
-|---|---|---|---|
-| P0 Setup | **Done** (Colab exit run passed 2026-10-19) | **Yes** — `hello_gpu` passed on a Tesla T4, NVML counter supported | ~0.05 |
-| P1 FLAP port + ladder | Not started (blocked on P0) | — | 0 |
-| P2 Query pool + outcomes | **CPU parts done on branch `p2-query-pool`**; GPU outcome runs pending (v0 after the P0 exit; v1–v3 after P1) | No — needs outcome runs for all 4 variants + headroom report | 0 |
-| P3 Routers | **Code done and tested on branch `p3-routers`; no router has run on real data** | No: needs the train/val outcome runs (notebook 7c), then 7d | 0 |
-| P4 Runtime + pipeline | Not started | — | 0 |
-| P5 Evaluation | Not started | — | 0 |
-| P6 Cascade (optional) | Not started | — | 0 |
-| P7 Ablations + thesis | Not started | — | 0 |
+| Phase | State | Exit criterion met? |
+|---|---|---|
+| P0 Setup | **Done** (Colab exit run 2026-10-19) | Yes |
+| P1 FLAP port + ladder | **Done on the T4** (sweep, baselines, in-domain-calibrated plans). Laptop-CPU timings of October are INVALID/PRELIMINARY; a controlled session (`scripts/p1_cpu_session.py`) is ready to run | No: the CPU cost model is missing |
+| P2 Query pool + outcomes | **Done** on test (7 pruned variants) and on train/val for the router ladder (notebook 7c, outputs on Drive only) | Yes (headroom report in the mid-sem report) |
+| P3 Routers | **Run 1 done, negative** (below). **P3b** (pre-registered re-run) implemented and tested on branch `p3b-router-fix`, not run | No |
+| P4 Runtime + pipeline | Not started | — |
+| P5 Evaluation | Not started | — |
+| P6 Cascade | Query-level (offline) and token-level (CPU) cascades measured: neither saves cost | — |
+| P7 Ablations + thesis | Mid-sem report done (2026-10-21) | — |
 
-**GPU-hours total: 0** (budget ~20–30)
+GPU-hours were not logged per run after P0; the run directories record start times.
 
-## P3 — Routers (2026-11-06)
-- Code: `src/qacr/router/`, `scripts/p3_routers.py`, `configs/p3_*.yaml`, notebook cells 7c/7d, `tests/test_router.py`.
-- Ladder: unpruned + in-domain FLAP 10/20/35%. Train on train, hyper-parameters, Platt scaling and operating points on val, replay once on test.
-- Checked: the loading path reproduces the report's fixed-variant points on real test outcomes. The MiniLM encoder has not run yet (the notebook preflights it).
-- Not done: figures from the curves, and the report update (both wait for real results).
+## P3b — pre-registered router re-run (2026-11-17, branch `p3b-router-fix`)
+- Pre-registration: `notes/p3b_preregistration.md` (diagnosis of run 1, fixed changes, success criteria S1–S3).
+- Code: `src/qacr/router/paired.py` (downgrade-loss estimators), `TokenEmbeddingEncoder` and `PCAProjector` in
+  `src/qacr/router/features.py`, `guarded` / `bootstrap_compare` in `src/qacr/router/policy.py`,
+  `scripts/p3b_routers.py` + `configs/p3b_routers.yaml`, `scripts/p1_cpu_session.py` + `configs/p1_cpu_session.yaml`.
+- Tests: 98 passed, 1 skipped (new: `tests/test_paired.py`, `tests/test_cpu_session.py`), including a check that
+  every choice is identical when the test labels are flipped.
+- Measured locally (laptop CPU, batch 1): router features cost **0.10 ms/query** (SmolLM2 token-embedding mean)
+  and **9.0 ms/query** (MiniLM), against 22–32 ms for MiniLM on Colab's CPU in run 1.
+- Needed before running P3b:
+  1. the four `p3_trainval_*` folders from `MyDrive/qacr/results/p2/` copied into `results/p2/`;
+  2. the CPU session (about 40–60 min, mains power, laptop idle), then `profiles.CPU_laptop.dir` set in
+     `configs/p3b_routers.yaml`;
+  3. a clean commit, then `python scripts/p3b_routers.py --config configs/p3b_routers.yaml` on the laptop.
+
+## P3 — Routers, run 1 (`results/p3/20261109-152332_routers`, clean commit d0e479b)
+- Ladder: unpruned + in-domain FLAP 10/20/35%. Train on train; hyper-parameters, Platt scaling and operating
+  points on val; replayed once on test.
+- Accuracy per split agrees within ~1 pt (unpruned 63.6 / 63.7 / 64.1% train / val / test).
+- **Result: no router above the hull on the T4.** Task table at iso-1pt: −0.49 pts, 0.2% saving. The learned
+  routers (LR, MLP, kNN, RouterBench) cost 7–11% *more* than the unpruned model (MiniLM overhead 22–32 ms on
+  Colab's CPU ≈ the T4 cost of a whole multiple-choice question). Val Brier 0.215 (task table) to 0.238.
+- Under the parameter-ratio reference the task table reached +3.2 pts over the hull, but by sending GSM8K to
+  FLAP-10% (7.5% of queries; GSM8K accuracy 31.8% → 12.9%). GSM8K is 93% of the unpruned model's total T4 cost.
+- Diagnosis and fixes: `notes/p3b_preregistration.md`.
 - Caveat: the ladder was chosen after seeing test results in P2, so router results on test are not fully blind to that choice.
 
 ## P0 — Setup

@@ -47,6 +47,34 @@ class MiniLMEncoder:
                                  normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False)
 
 
+class TokenEmbeddingEncoder:
+    """Mean of the served LLM's own input-embedding rows over the query's tokens (L2-normalised).
+    In deployment the embedding table is already resident with the model, so this feature costs a tokenisation and a
+    gather. Only the embedding tensor is read from the checkpoint (safetensors), not the whole model."""
+
+    TENSOR = "model.embed_tokens.weight"
+
+    def __init__(self, name: str = "HuggingFaceTB/SmolLM2-1.7B", revision: str | None = None):
+        from huggingface_hub import hf_hub_download
+        from safetensors import safe_open
+        from transformers import AutoTokenizer
+        path = hf_hub_download(name, "model.safetensors", revision=revision)
+        with safe_open(path, framework="pt") as f:
+            self.table = f.get_tensor(self.TENSOR).float().numpy()
+        self.tokenizer = AutoTokenizer.from_pretrained(name, revision=revision)
+        parts = path.replace("\\", "/").split("/")
+        self.name, self.commit = f"{name}:embed_tokens", parts[parts.index("snapshots") + 1] if "snapshots" in parts else None
+
+    def encode(self, texts: list[str], device: str | None = None) -> np.ndarray:
+        ids = self.tokenizer(list(texts), add_special_tokens=False)["input_ids"]
+        out = np.zeros((len(ids), self.table.shape[1]), dtype=np.float32)
+        for i, row in enumerate(ids):
+            if row:
+                out[i] = self.table[row].mean(axis=0)
+        n = np.linalg.norm(out, axis=1, keepdims=True)
+        return out / np.where(n == 0, 1.0, n)
+
+
 class HashingEncoder:
     """Deterministic offline stand-in for tests; not a thesis router feature."""
 
@@ -66,6 +94,8 @@ def make_encoder(spec: dict):
                              spec.get("device"))
     if kind == "hashing":
         return HashingEncoder(int(spec.get("n_features", 64)))
+    if kind == "token_embedding":
+        return TokenEmbeddingEncoder(spec.get("name", "HuggingFaceTB/SmolLM2-1.7B"), spec.get("revision"))
     raise ValueError(f"unknown encoder kind {kind!r}")
 
 
@@ -84,3 +114,26 @@ class Features:
     @property
     def dense(self) -> np.ndarray:
         return np.hstack([self.embedding, self.hand])
+
+
+class PCAProjector:
+    """PCA fitted on the train split only, then L2-normalised, so that cosine kNN still applies."""
+
+    def __init__(self, n_components: int = 128, seed: int = 0):
+        self.n_components, self.seed = n_components, seed
+
+    def fit(self, X: np.ndarray) -> "PCAProjector":
+        from sklearn.decomposition import PCA
+        self.pca_ = PCA(n_components=min(self.n_components, X.shape[1], len(X)), random_state=self.seed).fit(X)
+        return self
+
+    def transform(self, X: np.ndarray) -> np.ndarray:
+        Z = self.pca_.transform(X)
+        n = np.linalg.norm(Z, axis=1, keepdims=True)
+        return Z / np.where(n == 0, 1.0, n)
+
+
+def concat_unit(*parts: np.ndarray) -> np.ndarray:
+    """Concatenate unit-norm embeddings with equal weight and renormalise."""
+    Z = np.hstack(parts)
+    return Z / np.sqrt(len(parts))

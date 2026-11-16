@@ -1,0 +1,17 @@
+{
+  "run_id": "20261109-152332_routers",
+  "phase": "p3",
+  "seed": 0,
+  "started": "2026-11-09T15:23:33",
+  "argv": [
+    "scripts/p3_routers.py",
+    "--config",
+    "configs/p3_routers.yaml"
+  ],
+  "git": {
+    "commit": "d0e479ba52cc05567ec59d3a8aa632ca5bf83db7",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "resumed": false
+}

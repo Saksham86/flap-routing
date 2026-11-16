@@ -1,0 +1,51 @@
+2026-11-09 15:23:43 | INFO    | p3.routers | variants ['v0', 'flaptask_0.10', 'flaptask_0.20', 'flaptask_0.35']; train+val rows 61572; test rows 15396
+2026-11-09 15:24:18 | INFO    | p3.routers | embedded 19242 queries in 33.8s
+2026-11-09 15:24:20 | INFO    | p3.routers | accuracy per split:
+                 test   train     val
+v0             0.6415  0.6364  0.6367
+flaptask_0.10  0.5937  0.5851  0.5843
+flaptask_0.20  0.5542  0.5410  0.5399
+flaptask_0.35  0.4565  0.4499  0.4448
+2026-11-09 15:25:12 | INFO    | p3.routers | hyper-parameters (val Brier): {'logreg_C': 0.01, 'knn_k': 100, 'mlp_alpha': 0.1}
+2026-11-09 15:25:16 | INFO    | p3.routers | val Brier after scaling: {'task_table': 0.2151, 'rule_table': 0.2275, 'logreg': 0.2189, 'knn': 0.2214, 'mlp': 0.2291, 'external_difficulty': 0.2378}
+2026-11-09 15:25:19 | INFO    | p3.routers | router overhead (ms per query, CPU, batch 1): {'task_table': 0.0, 'rule_table': 0.08, 'logreg': 23.86, 'mlp': 22.39, 'knn': 30.41, 'external_difficulty': 31.88}
+2026-11-09 15:26:21 | INFO    | p3.routers | [T4_GPU] routers replayed
+2026-11-09 15:27:19 | INFO    | p3.routers | [param_ratio] routers replayed
+2026-11-09 15:27:19 | INFO    | p3.routers | test split:
+     cost_model               router         target  reachable_on_val  n_seeds  accuracy  accuracy_std  macro_accuracy   cost_ms  saving_vs_unpruned  accuracy_vs_unpruned_points  gain_over_hull_points
+0        T4_GPU           task_table        iso_1pt              True      1.0    0.6365        0.0000          0.6219  290.9492              0.0024                      -0.4936                 0.2597
+1        T4_GPU           task_table      iso_95pct              True      1.0    0.6319        0.0000          0.6187  290.7737              0.0030                      -0.9613                -0.0171
+2        T4_GPU           task_table  best_accuracy              True      1.0    0.6412        0.0000          0.6251  291.5200              0.0004                      -0.0260                 0.1063
+3        T4_GPU           rule_table        iso_1pt              True      1.0    0.6368        0.0000          0.6222  291.1249              0.0018                      -0.4677                 0.0945
+4        T4_GPU           rule_table      iso_95pct              True      1.0    0.6337        0.0000          0.6201  291.0037              0.0022                      -0.7794                -0.0854
+5        T4_GPU           rule_table  best_accuracy              True      1.0    0.6409        0.0000          0.6249  291.5783              0.0002                      -0.0520                 0.0169
+6        T4_GPU               logreg        iso_1pt              True      1.0    0.6342        0.0000          0.6200  314.8951             -0.0797                      -0.7275                -0.7275
+7        T4_GPU               logreg      iso_95pct              True      1.0    0.6293        0.0000          0.6173  314.6642             -0.0789                      -1.2211                -1.2211
+8        T4_GPU               logreg  best_accuracy              True      1.0    0.6381        0.0000          0.6232  315.3095             -0.0812                      -0.3378                -0.3378
+9        T4_GPU                  knn        iso_1pt              True      1.0    0.6368        0.0000          0.6222  321.3453             -0.1019                      -0.4677                -0.4677
+10       T4_GPU                  knn      iso_95pct              True      1.0    0.6337        0.0000          0.6201  321.2421             -0.1015                      -0.7794                -0.7794
+11       T4_GPU                  knn  best_accuracy              True      1.0    0.6404        0.0000          0.6243  322.0253             -0.1042                      -0.1039                -0.1039
+12       T4_GPU                  mlp        iso_1pt              True      5.0    0.6326        0.0016          0.6188  313.4765             -0.0749                      -0.8885                -0.8885
+13       T4_GPU                  mlp      iso_95pct              True      5.0    0.6314        0.0016          0.6184  313.2263             -0.0740                      -1.0029                -1.0029
+14       T4_GPU                  mlp  best_accuracy              True      5.0    0.6327        0.0018          0.6176  314.0469             -0.0768                      -0.8782                -0.8782
+15       T4_GPU  external_difficulty        iso_1pt              True      1.0    0.6376        0.0000          0.6227  322.9586             -0.1074                      -0.3897                -0.3897
+16       T4_GPU  external_difficulty      iso_95pct              True      1.0    0.6329        0.0000          0.6196  322.7920             -0.1068                      -0.8574                -0.8574
+17       T4_GPU  external_difficulty  best_accuracy              True      1.0    0.6412        0.0000          0.6251  323.4734             -0.1091                      -0.0260                -0.0260
+18  param_ratio           task_table        iso_1pt              True      1.0    0.6280        0.0000          0.6013  265.6067              0.0893                      -1.3510                 3.1680
+19  param_ratio           task_table      iso_95pct              True      1.0    0.6116        0.0000          0.5890  263.1003              0.0979                      -2.9878                    NaN
+20  param_ratio           task_table  best_accuracy              True      1.0    0.6415        0.0000          0.6252  291.6416              0.0000                       0.0000                 0.0000
+21  param_ratio           rule_table        iso_1pt              True      1.0    0.6285        0.0000          0.6015  265.6830              0.0890                      -1.2990                 3.2067
+22  param_ratio           rule_table      iso_95pct              True      1.0    0.6087        0.0000          0.5871  263.3078              0.0972                      -3.2736                    NaN
+23  param_ratio           rule_table  best_accuracy              True      1.0    0.6415        0.0000          0.6252  291.8657             -0.0008                       0.0000                 0.0000
+24  param_ratio               logreg        iso_1pt             False      NaN       NaN           NaN             NaN       NaN                 NaN                          NaN                    NaN
+25  param_ratio               logreg      iso_95pct              True      1.0    0.6092        0.0000          0.5816  287.9964              0.0125                      -3.2216                -2.5889
+26  param_ratio               logreg  best_accuracy              True      1.0    0.6306        0.0000          0.6126  314.7904             -0.0794                      -1.0912                -1.0912
+27  param_ratio                  knn        iso_1pt              True      1.0    0.6306        0.0000          0.6091  307.6152             -0.0548                      -1.0912                -1.0912
+28  param_ratio                  knn      iso_95pct              True      1.0    0.6155        0.0000          0.5905  294.0427             -0.0082                      -2.5981                -2.5981
+29  param_ratio                  knn  best_accuracy              True      1.0    0.6383        0.0000          0.6233  321.7426             -0.1032                      -0.3118                -0.3118
+30  param_ratio                  mlp        iso_1pt              True      1.0    0.6246        0.0000          0.6015  305.4978             -0.0475                      -1.6888                -1.6888
+31  param_ratio                  mlp      iso_95pct              True      5.0    0.6078        0.0025          0.5824  286.5821              0.0173                      -3.3619                -2.4837
+32  param_ratio                  mlp  best_accuracy              True      5.0    0.6282        0.0020          0.6111  312.6530             -0.0720                      -1.3302                -1.3302
+33  param_ratio  external_difficulty        iso_1pt              True      1.0    0.6282        0.0000          0.6014  297.6476             -0.0206                      -1.3250                -1.3250
+34  param_ratio  external_difficulty      iso_95pct              True      1.0    0.6173        0.0000          0.5943  295.4464             -0.0130                      -2.4162                -2.4162
+35  param_ratio  external_difficulty  best_accuracy              True      1.0    0.6415        0.0000          0.6252  323.5245             -0.1093                       0.0000                 0.0000

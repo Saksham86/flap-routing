@@ -115,6 +115,40 @@ def _ci(x: np.ndarray) -> list[float] | None:
     return None if not len(x) else [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))]
 
 
+def guarded(M: np.ndarray, force_v0: np.ndarray) -> np.ndarray:
+    """Copy of an outcome or cost matrix in which the rows in `force_v0` take v0's value in every column: what any
+    policy (fixed variant or router) gets when those queries are always sent to v0 (the generation guard)."""
+    out = np.array(M, dtype=float, copy=True)
+    out[force_v0, :] = out[force_v0, :1]
+    return out
+
+
+def bootstrap_compare(pick_a: np.ndarray, over_a: float, pick_b: np.ndarray, over_b: float, Y: np.ndarray,
+                      C: np.ndarray, variants: list[str], n: int = 10000, seed: int = 0, chunk: int = 250) -> dict:
+    """Paired bootstrap of router A minus router B on the same resampled queries: accuracy, cost saving vs v0 and
+    gain over the hull of fixed variants (rebuilt per resample). Resamples where either router lies outside the
+    hull's cost range are excluded from the gain CI and counted."""
+    rng = np.random.default_rng(seed)
+    rows = np.arange(len(pick_a))
+    ya, ca = Y[rows, pick_a].astype(float), C[rows, pick_a] + over_a
+    yb, cb = Y[rows, pick_b].astype(float), C[rows, pick_b] + over_b
+    d_acc, d_save, d_gain = [], [], []
+    for start in range(0, n, chunk):
+        idx = rng.integers(0, len(rows), size=(min(chunk, n - start), len(rows)))
+        A, K = Y[idx].mean(axis=1), C[idx].mean(axis=1)
+        acc_a, acc_b = ya[idx].mean(axis=1), yb[idx].mean(axis=1)
+        cost_a, cost_b = ca[idx].mean(axis=1), cb[idx].mean(axis=1)
+        d_acc.append(acc_a - acc_b)
+        d_save.append((cost_b - cost_a) / K[:, 0])
+        for b in range(len(idx)):
+            hull = upper_hull([(float(K[b, j]), float(A[b, j]), v) for j, v in enumerate(variants)])
+            d_gain.append((acc_a[b] - hull_accuracy(hull, float(cost_a[b]))) - (acc_b[b] - hull_accuracy(hull, float(cost_b[b]))))
+    d_gain = np.asarray(d_gain)
+    return {"accuracy_a_minus_b_ci95": _ci(np.concatenate(d_acc)), "saving_a_minus_b_ci95": _ci(np.concatenate(d_save)),
+            "gain_over_hull_a_minus_b_ci95": _ci(d_gain), "resamples": n,
+            "resamples_outside_hull_range": int(np.isnan(d_gain).sum())}
+
+
 def bootstrap(pick: np.ndarray, Y: np.ndarray, C: np.ndarray, overhead_ms: float, variants: list[str],
               n: int = 10000, seed: int = 0, chunk: int = 250) -> dict:
     """Paired bootstrap over queries against the unpruned model (column 0) and the hull of fixed variants.
