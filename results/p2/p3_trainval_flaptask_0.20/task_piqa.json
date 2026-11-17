@@ -1,0 +1,21 @@
+{
+  "task": "piqa",
+  "n": 1471,
+  "accuracy": 0.7178789938817132,
+  "elapsed_s": 36.95525604700015,
+  "peak_mem_gb": 3.520514965057373,
+  "aggregate_checks": [
+    {
+      "lm_task": "piqa",
+      "metric": "acc,none",
+      "ours": 0.7178789938817132,
+      "lm_eval": 0.7178789938817132
+    }
+  ],
+  "n_truncation_risk": 0,
+  "context_budget_tokens": 2048,
+  "max_ctx_tokens": 30,
+  "num_fewshot": 0,
+  "metric": "acc",
+  "gen_filter": null
+}

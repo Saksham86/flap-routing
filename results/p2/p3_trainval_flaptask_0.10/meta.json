@@ -1,0 +1,27 @@
+{
+  "run_id": "p3_trainval_flaptask_0.10",
+  "phase": "p2",
+  "seed": 2026,
+  "started": "2026-11-09T13:30:18",
+  "argv": [
+    "scripts/p2_outcomes.py",
+    "--config",
+    "configs/p3_outcomes_trainval.yaml",
+    "--run-id",
+    "p3_trainval_flaptask_0.10",
+    "--set",
+    "require_gpu=true",
+    "--set",
+    "variant.name=flaptask_0.10",
+    "--set",
+    "variant.kind=plan",
+    "--set",
+    "variant.plan=/content/drive/MyDrive/qacr/plans/flaptask_0.10.safetensors"
+  ],
+  "git": {
+    "commit": "d0e479ba52cc05567ec59d3a8aa632ca5bf83db7",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "resumed": false
+}

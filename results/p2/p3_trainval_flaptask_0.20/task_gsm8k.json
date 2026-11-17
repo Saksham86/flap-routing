@@ -1,0 +1,21 @@
+{
+  "task": "gsm8k",
+  "n": 1055,
+  "accuracy": 0.022748815165876776,
+  "elapsed_s": 1559.118596888,
+  "peak_mem_gb": 8.600513935089111,
+  "aggregate_checks": [
+    {
+      "lm_task": "gsm8k",
+      "metric": "exact_match,flexible-extract",
+      "ours": 0.022748815165876776,
+      "lm_eval": 0.022748815165876776
+    }
+  ],
+  "n_truncation_risk": 0,
+  "context_budget_tokens": 1792,
+  "max_ctx_tokens": 1646,
+  "num_fewshot": 5,
+  "metric": "exact_match",
+  "gen_filter": "flexible-extract"
+}

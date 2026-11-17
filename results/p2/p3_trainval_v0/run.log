@@ -1,0 +1,21 @@
+2026-11-09 11:47:47 | INFO    | p2.outcomes | pool /content/flap-routing/data/p2/query_pool.parquet: 19242 rows; tasks=['arc_challenge', 'arc_easy', 'boolq', 'gsm8k', 'hellaswag', 'mmlu', 'piqa', 'winogrande'] splits=['train', 'val'] max_docs=None
+2026-11-09 11:47:47 | ERROR   | p2.outcomes | require_gpu=true but no CUDA device
+2026-11-09 12:42:13 | INFO    | p2.outcomes | pool /content/flap-routing/data/p2/query_pool.parquet: 19242 rows; tasks=['arc_challenge', 'arc_easy', 'boolq', 'gsm8k', 'hellaswag', 'mmlu', 'piqa', 'winogrande'] splits=['train', 'val'] max_docs=None
+2026-11-09 12:44:09 | INFO    | p2.outcomes | loaded variant v0 (HuggingFaceTB/SmolLM2-1.7B) params={'total': 1711376384, 'embedding': 100663296, 'non_embedding': 1610713088}
+2026-11-09 12:44:22 | INFO    | p2.outcomes | [arc_challenge] evaluating 937 docs over 1 lm-eval task(s), 0-shot
+2026-11-09 12:45:09 | INFO    | p2.outcomes | [arc_challenge] n=937 accuracy=0.4674 (47.5s) aggregate checks passed
+2026-11-09 12:45:09 | INFO    | p2.outcomes | [arc_easy] evaluating 1901 docs over 1 lm-eval task(s), 0-shot
+2026-11-09 12:46:15 | INFO    | p2.outcomes | [arc_easy] n=1901 accuracy=0.7770 (64.6s) aggregate checks passed
+2026-11-09 12:46:15 | INFO    | p2.outcomes | [boolq] evaluating 2616 docs over 1 lm-eval task(s), 0-shot
+2026-11-09 12:48:05 | INFO    | p2.outcomes | [boolq] n=2616 accuracy=0.7206 (108.1s) aggregate checks passed
+2026-11-09 12:48:05 | INFO    | p2.outcomes | [gsm8k] evaluating 1055 docs over 1 lm-eval task(s), 5-shot
+2026-11-09 13:15:54 | INFO    | p2.outcomes | [gsm8k] n=1055 accuracy=0.3194 (1667.0s) aggregate checks passed
+2026-11-09 13:15:54 | INFO    | p2.outcomes | [hellaswag] evaluating 3200 docs over 1 lm-eval task(s), 0-shot
+2026-11-09 13:20:42 | INFO    | p2.outcomes | [hellaswag] n=3200 accuracy=0.7116 (286.6s) aggregate checks passed
+2026-11-09 13:20:42 | INFO    | p2.outcomes | [mmlu] evaluating 3200 docs over 57 lm-eval task(s), 0-shot
+2026-11-09 13:29:07 | INFO    | p2.outcomes | [mmlu] n=3200 accuracy=0.4972 (502.7s) aggregate checks passed
+2026-11-09 13:29:07 | INFO    | p2.outcomes | [piqa] evaluating 1471 docs over 1 lm-eval task(s), 0-shot
+2026-11-09 13:29:49 | INFO    | p2.outcomes | [piqa] n=1471 accuracy=0.7600 (42.2s) aggregate checks passed
+2026-11-09 13:29:49 | INFO    | p2.outcomes | [winogrande] evaluating 1013 docs over 1 lm-eval task(s), 0-shot
+2026-11-09 13:30:13 | INFO    | p2.outcomes | [winogrande] n=1013 accuracy=0.6654 (23.1s) aggregate checks passed
+2026-11-09 13:30:13 | INFO    | p2.outcomes | done: {'variant': 'v0', 'n': 15393, 'per_task': {'arc_challenge': {'n': 937, 'accuracy': 0.46744930629669157}, 'arc_easy': {'n': 1901, 'accuracy': 0.7769594950026302}, 'boolq': {'n': 2616, 'accuracy': 0.720565749235474}, 'gsm8k': {'n': 1055, 'accuracy': 0.3194312796208531}, 'hellaswag': {'n': 3200, 'accuracy': 0.7115625}, 'mmlu': {'n': 3200, 'accuracy': 0.4971875}, 'piqa': {'n': 1471, 'accuracy': 0.7600271923861319}, 'winogrande': {'n': 1013, 'accuracy': 0.6653504442250741}}, 'macro_accuracy': 0.6148166833458568}

@@ -1,0 +1,19 @@
+2026-11-09 14:11:14 | INFO    | p2.outcomes | pool /content/flap-routing/data/p2/query_pool.parquet: 19242 rows; tasks=['arc_challenge', 'arc_easy', 'boolq', 'gsm8k', 'hellaswag', 'mmlu', 'piqa', 'winogrande'] splits=['train', 'val'] max_docs=None
+2026-11-09 14:11:22 | INFO    | p2.outcomes | loaded variant flaptask_0.20 (HuggingFaceTB/SmolLM2-1.7B) params={'total': 1389500416, 'embedding': 100663296, 'non_embedding': 1288837120}
+2026-11-09 14:11:32 | INFO    | p2.outcomes | [arc_challenge] evaluating 937 docs over 1 lm-eval task(s), 0-shot
+2026-11-09 14:12:15 | INFO    | p2.outcomes | [arc_challenge] n=937 accuracy=0.3970 (42.8s) aggregate checks passed
+2026-11-09 14:12:15 | INFO    | p2.outcomes | [arc_easy] evaluating 1901 docs over 1 lm-eval task(s), 0-shot
+2026-11-09 14:13:19 | INFO    | p2.outcomes | [arc_easy] n=1901 accuracy=0.7065 (63.8s) aggregate checks passed
+2026-11-09 14:13:19 | INFO    | p2.outcomes | [boolq] evaluating 2616 docs over 1 lm-eval task(s), 0-shot
+2026-11-09 14:15:09 | INFO    | p2.outcomes | [boolq] n=2616 accuracy=0.6724 (108.4s) aggregate checks passed
+2026-11-09 14:15:09 | INFO    | p2.outcomes | [gsm8k] evaluating 1055 docs over 1 lm-eval task(s), 5-shot
+2026-11-09 14:41:12 | INFO    | p2.outcomes | [gsm8k] n=1055 accuracy=0.0227 (1559.1s) aggregate checks passed
+2026-11-09 14:41:12 | INFO    | p2.outcomes | [hellaswag] evaluating 3200 docs over 1 lm-eval task(s), 0-shot
+2026-11-09 14:45:30 | INFO    | p2.outcomes | [hellaswag] n=3200 accuracy=0.6016 (257.5s) aggregate checks passed
+2026-11-09 14:45:31 | INFO    | p2.outcomes | [mmlu] evaluating 3200 docs over 57 lm-eval task(s), 0-shot
+2026-11-09 14:49:05 | INFO    | p2.outcomes | [mmlu] n=3200 accuracy=0.3903 (212.8s) aggregate checks passed
+2026-11-09 14:49:05 | INFO    | p2.outcomes | [piqa] evaluating 1471 docs over 1 lm-eval task(s), 0-shot
+2026-11-09 14:49:42 | INFO    | p2.outcomes | [piqa] n=1471 accuracy=0.7179 (37.0s) aggregate checks passed
+2026-11-09 14:49:42 | INFO    | p2.outcomes | [winogrande] evaluating 1013 docs over 1 lm-eval task(s), 0-shot
+2026-11-09 14:50:00 | INFO    | p2.outcomes | [winogrande] n=1013 accuracy=0.5874 (17.1s) aggregate checks passed
+2026-11-09 14:50:00 | INFO    | p2.outcomes | done: {'variant': 'flaptask_0.20', 'n': 15393, 'per_task': {'arc_challenge': {'n': 937, 'accuracy': 0.39701173959445035}, 'arc_easy': {'n': 1901, 'accuracy': 0.7064702788006313}, 'boolq': {'n': 2616, 'accuracy': 0.6724006116207951}, 'gsm8k': {'n': 1055, 'accuracy': 0.022748815165876776}, 'hellaswag': {'n': 3200, 'accuracy': 0.6015625}, 'mmlu': {'n': 3200, 'accuracy': 0.3903125}, 'piqa': {'n': 1471, 'accuracy': 0.7178789938817132}, 'winogrande': {'n': 1013, 'accuracy': 0.5873642645607108}}, 'macro_accuracy': 0.5119687129530222}

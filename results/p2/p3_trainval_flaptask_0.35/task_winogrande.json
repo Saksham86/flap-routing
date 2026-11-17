@@ -1,0 +1,21 @@
+{
+  "task": "winogrande",
+  "n": 1013,
+  "accuracy": 0.5360315893385982,
+  "elapsed_s": 15.856659830000353,
+  "peak_mem_gb": 2.3524208068847656,
+  "aggregate_checks": [
+    {
+      "lm_task": "winogrande",
+      "metric": "acc,none",
+      "ours": 0.5360315893385982,
+      "lm_eval": 0.5360315893385982
+    }
+  ],
+  "n_truncation_risk": 0,
+  "context_budget_tokens": 2048,
+  "max_ctx_tokens": 35,
+  "num_fewshot": 0,
+  "metric": "acc",
+  "gen_filter": null
+}

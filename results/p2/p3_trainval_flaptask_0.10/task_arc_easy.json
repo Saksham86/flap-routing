@@ -1,0 +1,21 @@
+{
+  "task": "arc_easy",
+  "n": 1901,
+  "accuracy": 0.7364544976328248,
+  "elapsed_s": 69.36841445899972,
+  "peak_mem_gb": 3.633211612701416,
+  "aggregate_checks": [
+    {
+      "lm_task": "arc_easy",
+      "metric": "acc,none",
+      "ours": 0.7364544976328248,
+      "lm_eval": 0.7364544976328248
+    }
+  ],
+  "n_truncation_risk": 0,
+  "context_budget_tokens": 2048,
+  "max_ctx_tokens": 160,
+  "num_fewshot": 0,
+  "metric": "acc",
+  "gen_filter": null
+}

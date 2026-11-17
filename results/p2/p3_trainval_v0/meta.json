@@ -1,0 +1,23 @@
+{
+  "run_id": "p3_trainval_v0",
+  "phase": "p2",
+  "seed": 2026,
+  "started": "2026-11-09T11:47:38",
+  "argv": [
+    "scripts/p2_outcomes.py",
+    "--config",
+    "configs/p3_outcomes_trainval.yaml",
+    "--run-id",
+    "p3_trainval_v0",
+    "--set",
+    "require_gpu=true",
+    "--set",
+    "variant.name=v0"
+  ],
+  "git": {
+    "commit": "d0e479ba52cc05567ec59d3a8aa632ca5bf83db7",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "resumed": false
+}

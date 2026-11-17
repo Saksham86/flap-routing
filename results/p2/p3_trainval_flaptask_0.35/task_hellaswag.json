@@ -1,0 +1,21 @@
+{
+  "task": "hellaswag",
+  "n": 3200,
+  "accuracy": 0.4540625,
+  "elapsed_s": 217.7801185520002,
+  "peak_mem_gb": 2.8677892684936523,
+  "aggregate_checks": [
+    {
+      "lm_task": "hellaswag",
+      "metric": "acc_norm,none",
+      "ours": 0.4540625,
+      "lm_eval": 0.4540625
+    }
+  ],
+  "n_truncation_risk": 0,
+  "context_budget_tokens": 2048,
+  "max_ctx_tokens": 95,
+  "num_fewshot": 0,
+  "metric": "acc_norm",
+  "gen_filter": null
+}

@@ -1,0 +1,21 @@
+{
+  "task": "boolq",
+  "n": 2616,
+  "accuracy": 0.6238532110091743,
+  "elapsed_s": 93.01043764599854,
+  "peak_mem_gb": 7.046191692352295,
+  "aggregate_checks": [
+    {
+      "lm_task": "boolq",
+      "metric": "acc,none",
+      "ours": 0.6238532110091743,
+      "lm_eval": 0.6238532110091743
+    }
+  ],
+  "n_truncation_risk": 0,
+  "context_budget_tokens": 2048,
+  "max_ctx_tokens": 1298,
+  "num_fewshot": 0,
+  "metric": "acc",
+  "gen_filter": null
+}

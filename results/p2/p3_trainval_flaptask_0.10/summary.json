@@ -1,0 +1,39 @@
+{
+  "variant": "flaptask_0.10",
+  "n": 15393,
+  "per_task": {
+    "arc_challenge": {
+      "n": 937,
+      "accuracy": 0.4204909284951974
+    },
+    "arc_easy": {
+      "n": 1901,
+      "accuracy": 0.7364544976328248
+    },
+    "boolq": {
+      "n": 2616,
+      "accuracy": 0.6819571865443425
+    },
+    "gsm8k": {
+      "n": 1055,
+      "accuracy": 0.15829383886255924
+    },
+    "hellaswag": {
+      "n": 3200,
+      "accuracy": 0.6590625
+    },
+    "mmlu": {
+      "n": 3200,
+      "accuracy": 0.4471875
+    },
+    "piqa": {
+      "n": 1471,
+      "accuracy": 0.743031951053705
+    },
+    "winogrande": {
+      "n": 1013,
+      "accuracy": 0.6169792694965449
+    }
+  },
+  "macro_accuracy": 0.5579322090106467
+}
