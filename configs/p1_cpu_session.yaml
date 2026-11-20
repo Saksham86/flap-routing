@@ -1,6 +1,7 @@
 # P1 edge cost model for P3b: laptop CPU (i5-12500H), fp32, batch 1, the router ladder.
 # Each (round, variant) is a fresh scripts/p1_profile.py process with configs/p1_profile_cpu.yaml.
-# Expected duration: about 40-60 min. Keep the laptop on mains power and otherwise idle.
+# Expected duration: about 50-60 min (12 measurements of ~2-2.5 min + 11 cool-downs of 2 min).
+# Keep the laptop on mains power and otherwise idle, with 'Maximum processor state' (plugged in) set to 99%.
 phase: p1
 run_name: cpu_session
 seed: 0
@@ -10,8 +11,10 @@ paths:
 profile_config: configs/p1_profile_cpu.yaml
 plans_dir: results/p1/20261021-125817_flap_taskcal/plans
 variants: [none_0.00, flaptask_0.10, flaptask_0.20, flaptask_0.35]
-rounds: 2                     # forward then reverse: v0 is measured first and last
+rounds: 3                     # forward, reverse, forward: every variant measured 3 times, v0 first and in the middle
 require_ac_power: true
+require_turbo_off: true       # refuse to start if Windows 'Maximum processor state' (AC) is 100% (turbo boost on)
+cooldown_s: 120               # idle pause before each measurement after the first (thermal throttling, 2026-11-20)
 threads: null                 # torch default
 drift_tolerance: 0.10         # max relative spread between rounds for a VALID session
 

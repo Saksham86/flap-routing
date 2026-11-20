@@ -68,4 +68,22 @@ every choice below now and evaluating on test exactly once. Run 1 is reported un
 - Every criterion is reported whatever its outcome, together with T4 and parameter-ratio results and run 1.
 
 ## Changes after pre-registration
-_(none yet)_
+Every change below was made before any P3b router result existed (P3b had not been run).
+
+1. **2026-11-20 — CPU timing protocol.** Two sessions with the protocol of item 2 were PRELIMINARY (drift above
+   the 0.10 tolerance), for two different reasons:
+   - `results/p1/20261120-173805_cpu_session`: the first measurement of the session (v0, prompts of 32/64/128
+     tokens) was 44/20/11% slower than its repeat; all other quantities agreed within 10% (cold start);
+   - `results/p1/20261120-175657_cpu_session` (started right after the first): the last two measurements
+     (FLAP 10%, v0) were 13-15% slower at every prompt length and in decode (thermal throttling after ~40 min of
+     load; Windows' processor-performance counter ranged 60-108%).
+
+   Changes: turbo boost off (Windows 'Maximum processor state' on mains = 99%; the session refuses to start at
+   100% and records the setting at start and end), a 120 s idle cool-down before every measurement after the
+   first, and three rounds (forward, reverse, forward) instead of two. Prompt lengths, generation length, warm-up,
+   repetitions, the drift tolerance (0.10) and the VALID rule are unchanged. Absolute CPU latencies are therefore
+   for a laptop CPU without turbo; routing uses the ratios between variants.
+2. **2026-11-20 — Naming of the primary cost model.** The laptop (i5-12500H) is reported as a *consumer-laptop
+   CPU*, not as an edge device. It stays the primary cost model for S1–S3. A dedicated edge device (Jetson Orin
+   Nano or Raspberry Pi 5, to be confirmed) will be added as a further cost model, with routers and operating
+   points chosen on val exactly as for the other cost models.

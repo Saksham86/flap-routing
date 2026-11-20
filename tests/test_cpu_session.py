@@ -48,9 +48,26 @@ def test_main_reserves_each_round_dir_before_launching_the_profiler(tmp_path, mo
         (out / "profiles.json").write_text(json.dumps({variant: _p(100, 400)}))
         return Done()
 
+    sleeps = []
     monkeypatch.setattr(m.subprocess, "run", fake_run)
+    monkeypatch.setattr(m.time, "sleep", sleeps.append)
+    monkeypatch.setattr(m, "max_processor_state", lambda: 99)
+    cfg.update(require_turbo_off=True, cooldown_s=5)
+    path.write_text(yaml.safe_dump(cfg))
     assert m.main(["--config", str(path)]) == 0
     assert seen == ["r0_v0", "r0_a", "r1_a", "r1_v0"]
+    assert sleeps == [5.0, 5.0, 5.0]                      # a cool-down before every measurement except the first
+
+    monkeypatch.setattr(m, "max_processor_state", lambda: 100)   # turbo on -> refuse before measuring anything
+    seen.clear()
+    assert m.main(["--config", str(path)]) == 4 and seen == []
+
+
+def test_parse_max_processor_state():
+    out = ("    Power Setting GUID: bc5038f7-...  (Maximum processor state)\n"
+           "    Current AC Power Setting Index: 0x00000063\n    Current DC Power Setting Index: 0x00000064\n")
+    assert _mod().parse_max_processor_state(out) == 99
+    assert _mod().parse_max_processor_state("nothing here") is None
 
 
 def _p(pre32, dec):
