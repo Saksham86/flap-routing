@@ -91,7 +91,8 @@ def main(argv: list[str] | None = None) -> int:
             log.info("[%s] already measured (resume)", run_id)
         else:
             t0 = time.perf_counter()
-            cmd = [sys.executable, str(REPO / "scripts" / "p1_profile.py"), "--config", cfg["profile_config"],
+            out_dir.mkdir(parents=True, exist_ok=True)  # start_run: an empty dir under a fixed run id = first run
+            cmd =[sys.executable, str(REPO / "scripts" / "p1_profile.py"), "--config", cfg["profile_config"],
                    "--run-id", run_id, "--set", f"variants={json.dumps([v])}", *common]
             code = subprocess.run(cmd, cwd=REPO).returncode
             if code != 0:
