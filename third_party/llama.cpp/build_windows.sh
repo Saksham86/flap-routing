@@ -13,10 +13,12 @@ mkdir -p .deps/dl .deps/src
 TGZ=.deps/dl/llama.cpp-$TAG.tar.gz
 [ -f "$TGZ" ] || curl -fsSL -o "$TGZ" "https://github.com/ggml-org/llama.cpp/archive/refs/tags/$TAG.tar.gz"
 echo "$SHA *$TGZ" | sha256sum -c -
+# pristine source: its converter (convert_hf_to_gguf.py, gguf-py) is used by scripts/p4_export_gguf.py
+[ -d ".deps/src/llama.cpp-$TAG" ] || tar -xzf "$TGZ" -C .deps/src
 SRC=.deps/src/llama.cpp-nested
 if [ ! -f "$SRC/.qacr_patched" ]; then
-  rm -rf "$SRC" ".deps/src/llama.cpp-$TAG"
-  tar -xzf "$TGZ" -C .deps/src && mv ".deps/src/llama.cpp-$TAG" "$SRC"
+  rm -rf "$SRC" .deps/src/_extract && mkdir -p .deps/src/_extract
+  tar -xzf "$TGZ" -C .deps/src/_extract && mv ".deps/src/_extract/llama.cpp-$TAG" "$SRC" && rmdir .deps/src/_extract
   (cd "$SRC" && patch -p2 --forward < ../../../third_party/llama.cpp/qacr-nested.patch)
   touch "$SRC/.qacr_patched"
 fi
