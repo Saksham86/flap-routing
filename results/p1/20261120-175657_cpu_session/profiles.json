@@ -1,0 +1,342 @@
+{
+  "none_0.00": {
+    "prefill": {
+      "32": {
+        "median_ms": 538.722900004359,
+        "rounds_ms": [
+          481.2887000152841,
+          596.1570999934338
+        ]
+      },
+      "64": {
+        "median_ms": 931.5181000274606,
+        "rounds_ms": [
+          810.7506000087596,
+          1052.2856000461616
+        ]
+      },
+      "128": {
+        "median_ms": 1566.9749999942724,
+        "rounds_ms": [
+          1324.0092000341974,
+          1809.9407999543473
+        ]
+      },
+      "256": {
+        "median_ms": 2843.196750007337,
+        "rounds_ms": [
+          2683.8444999884814,
+          3002.5490000261925
+        ]
+      },
+      "512": {
+        "median_ms": 5501.820250006858,
+        "rounds_ms": [
+          5206.287200038787,
+          5797.3532999749295
+        ]
+      },
+      "1024": {
+        "median_ms": 11111.569100001361,
+        "rounds_ms": [
+          10343.446500017308,
+          11879.691699985415
+        ]
+      }
+    },
+    "generate": {
+      "decode_ms_per_tok": 278.0918258058298,
+      "rounds_ms_per_tok": [
+        259.51298064319417,
+        296.6706709684654
+      ]
+    },
+    "n_params": 1711376384,
+    "rounds": 2,
+    "power": [
+      {
+        "before": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 103.0,
+          "cpu_frequency_mhz": 1795.0
+        },
+        "after": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 68.0,
+          "cpu_frequency_mhz": 1912.0
+        }
+      },
+      {
+        "before": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 74.0,
+          "cpu_frequency_mhz": 2014.0
+        },
+        "after": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 60.0,
+          "cpu_frequency_mhz": 1856.0
+        }
+      }
+    ]
+  },
+  "flaptask_0.10": {
+    "prefill": {
+      "32": {
+        "median_ms": 635.964499990223,
+        "rounds_ms": [
+          585.1126999477856,
+          686.8163000326604
+        ]
+      },
+      "64": {
+        "median_ms": 858.7489500059746,
+        "rounds_ms": [
+          784.8042999976315,
+          932.6936000143178
+        ]
+      },
+      "128": {
+        "median_ms": 1449.1127000073902,
+        "rounds_ms": [
+          1286.5154999890365,
+          1611.709900025744
+        ]
+      },
+      "256": {
+        "median_ms": 2576.363450003555,
+        "rounds_ms": [
+          2468.1137000443414,
+          2684.6131999627687
+        ]
+      },
+      "512": {
+        "median_ms": 4923.682349995943,
+        "rounds_ms": [
+          4568.021000013687,
+          5279.343699978199
+        ]
+      },
+      "1024": {
+        "median_ms": 9562.667099991813,
+        "rounds_ms": [
+          8794.865000003483,
+          10330.469199980143
+        ]
+      }
+    },
+    "generate": {
+      "decode_ms_per_tok": 262.65191128984424,
+      "rounds_ms_per_tok": [
+        243.25030322577203,
+        282.05351935391644
+      ]
+    },
+    "n_params": 1550520320,
+    "rounds": 2,
+    "power": [
+      {
+        "before": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 108.0,
+          "cpu_frequency_mhz": 1954.0
+        },
+        "after": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 50.0,
+          "cpu_frequency_mhz": 1735.0
+        }
+      },
+      {
+        "before": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 60.0,
+          "cpu_frequency_mhz": 1995.0
+        },
+        "after": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 75.0,
+          "cpu_frequency_mhz": 1870.0
+        }
+      }
+    ]
+  },
+  "flaptask_0.20": {
+    "prefill": {
+      "32": {
+        "median_ms": 473.47485000500455,
+        "rounds_ms": [
+          488.0389000172727,
+          458.91079999273643
+        ]
+      },
+      "64": {
+        "median_ms": 848.8239499856718,
+        "rounds_ms": [
+          847.6697999867611,
+          849.9780999845825
+        ]
+      },
+      "128": {
+        "median_ms": 1514.6046500012744,
+        "rounds_ms": [
+          1536.0677000135183,
+          1493.1415999890305
+        ]
+      },
+      "256": {
+        "median_ms": 2454.984649986727,
+        "rounds_ms": [
+          2451.2680000043474,
+          2458.701299969107
+        ]
+      },
+      "512": {
+        "median_ms": 4686.567400000058,
+        "rounds_ms": [
+          4698.745200003032,
+          4674.389599997085
+        ]
+      },
+      "1024": {
+        "median_ms": 9302.69485001918,
+        "rounds_ms": [
+          9311.702900042292,
+          9293.686799996067
+        ]
+      }
+    },
+    "generate": {
+      "decode_ms_per_tok": 257.80220645209477,
+      "rounds_ms_per_tok": [
+        258.07058709605985,
+        257.5338258081296
+      ]
+    },
+    "n_params": 1389500416,
+    "rounds": 2,
+    "power": [
+      {
+        "before": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 87.0,
+          "cpu_frequency_mhz": 1697.0
+        },
+        "after": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 57.0,
+          "cpu_frequency_mhz": 1935.0
+        }
+      },
+      {
+        "before": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 72.0,
+          "cpu_frequency_mhz": 1879.0
+        },
+        "after": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 68.0,
+          "cpu_frequency_mhz": 1833.0
+        }
+      }
+    ]
+  },
+  "flaptask_0.35": {
+    "prefill": {
+      "32": {
+        "median_ms": 397.00190001167357,
+        "rounds_ms": [
+          387.72090000566095,
+          406.2829000176862
+        ]
+      },
+      "64": {
+        "median_ms": 694.7265999915544,
+        "rounds_ms": [
+          694.3713999935426,
+          695.0817999895662
+        ]
+      },
+      "128": {
+        "median_ms": 1185.1236000075005,
+        "rounds_ms": [
+          1179.3084000237286,
+          1190.9387999912724
+        ]
+      },
+      "256": {
+        "median_ms": 2068.7300999998115,
+        "rounds_ms": [
+          2086.260400013998,
+          2051.199799985625
+        ]
+      },
+      "512": {
+        "median_ms": 3882.215649995487,
+        "rounds_ms": [
+          3897.301899967715,
+          3867.129400023259
+        ]
+      },
+      "1024": {
+        "median_ms": 7669.787099992391,
+        "rounds_ms": [
+          7667.150099994615,
+          7672.424099990167
+        ]
+      }
+    },
+    "generate": {
+      "decode_ms_per_tok": 223.04698387104568,
+      "rounds_ms_per_tok": [
+        223.08338387125744,
+        223.01058387083393
+      ]
+    },
+    "n_params": 1147928576,
+    "rounds": 2,
+    "power": [
+      {
+        "before": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 82.0,
+          "cpu_frequency_mhz": 1949.0
+        },
+        "after": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 106.0,
+          "cpu_frequency_mhz": 1972.0
+        }
+      },
+      {
+        "before": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 65.0,
+          "cpu_frequency_mhz": 1753.0
+        },
+        "after": {
+          "battery_status": 2,
+          "on_ac_power": true,
+          "cpu_percent_performance": 65.0,
+          "cpu_frequency_mhz": 1935.0
+        }
+      }
+    ]
+  }
+}

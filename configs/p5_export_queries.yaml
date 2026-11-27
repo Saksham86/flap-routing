@@ -1,0 +1,17 @@
+# P5 (CPU, laptop): lm-eval's exact MC requests as token ids for llama.cpp scoring (scripts/p5_export_queries.py).
+# Default: every MC test question (deployment-faithful Q8_0 outcome matrix on the laptop, scripts/p5_score_llamacpp.py).
+# Nano live check: --set name=nano_live --set selection.per_task=10   (70 questions x 4 variants on the device)
+phase: p5
+run_name: export_queries
+seed: 2026                      # the fewshot/random seed of the P2 outcome runs (0-shot MC: prompts do not depend on it)
+paths:
+  results_root: ${QACR_RESULTS_ROOT:-results}
+tokenizer: HuggingFaceTB/SmolLM2-1.7B
+pool_path: data/p2/query_pool.parquet
+hash_reference: results/p2/20261021-105141_outcomes     # v0 test outcomes (P2): prompt hashes must match
+tasks: [arc_easy, arc_challenge, hellaswag, winogrande, piqa, boolq, mmlu]
+selection:
+  split: test
+  per_task: null                # null = all questions of the split
+name: test_mc
+models_dir: ${QACR_MODELS_DIR:-.deps/models}

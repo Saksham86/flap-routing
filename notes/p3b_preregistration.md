@@ -87,3 +87,25 @@ Every change below was made before any P3b router result existed (P3b had not be
    CPU*, not as an edge device. It stays the primary cost model for S1–S3. A dedicated edge device (Jetson Orin
    Nano or Raspberry Pi 5, to be confirmed) will be added as a further cost model, with routers and operating
    points chosen on val exactly as for the other cost models.
+
+3. **2026-11-27 — Edge device, deployed ladder and primary cost model** (before any P3b result and before any Jetson
+   measurement). The edge device is the Waveshare Jetson Nano 4 GB, running llama.cpp b12273 with the QACR nested
+   patch on its CPU with 8-bit (Q8_0) weights (design and validity checks: `notes/jetson_plan.md`). Changes:
+   - **Deployed ladder.** On the device the variants are prefix slices of one weight set, which requires MLP widths in
+     multiples of 32; the ladder is therefore `flapnest_0.10/0.20/0.35`: the same FLAP scores and ratios as
+     `flaptask_*`, with each layer's MLP width rounded to a multiple of 64 (0.1–0.2% of kept channels change). Their
+     outcomes are measured on Colab with the unchanged P2 pipeline (train/val/test; notebook cell 7e). v0 is unchanged.
+   - **Primary analysis = Jetson.** S1–S3 are evaluated with the Jetson cost model (deployment mode A, measured by
+     `scripts/p5_nano_session.py`, a VALID session) on the `flapnest` ladder. The originally pre-registered analysis
+     (laptop CPU cost model, `flaptask` ladder) is run unchanged and reported as secondary, together with T4 and the
+     parameter-ratio reference. Reason: the laptop is a consumer CPU, not an edge device (change 2), and the thesis's
+     edge claim needs a measured edge device.
+   - **Test labels under the Jetson cost model.** The deployed model computes Q8_0 log-likelihoods, so test-split
+     correctness for the primary analysis comes from the Q8_0 llama.cpp scoring of every MC test question
+     (`scripts/p5_score_llamacpp.py`, same prompts as P2, hash-checked). Router training and all val-based choices
+     (feature set, hyper-parameters, operating points) use the HF fp16 train/val outcomes of `flapnest_*`, as in P3b.
+     The HF fp16 test outcomes are reported next to the Q8_0 ones.
+   - **Router overhead** for the Jetson analysis is measured on the Nano's CPU (A57) for the selected feature set.
+   - Unchanged: populations, generation guard (generation queries go to the full model), estimators, λ grid,
+     `iso_1pt` on val, S1–S3 definitions, bootstrap/McNemar, test evaluated once.
+   - Known caveat carried over: the ratios (10/20/35%) were chosen after P2 test results.

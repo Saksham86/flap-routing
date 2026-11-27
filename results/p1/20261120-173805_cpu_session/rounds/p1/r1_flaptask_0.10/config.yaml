@@ -1,0 +1,25 @@
+phase: p1
+run_name: profile_cpu
+seed: 0
+device: cpu
+threads: null
+require_ac_power: true
+paths:
+  results_root: results\p1\20261120-173805_cpu_session\rounds
+base:
+  path: HuggingFaceTB/SmolLM2-1.7B
+  dtype: float32
+plans_dir: results/p1/20261021-125817_flap_taskcal/plans
+variants:
+- flaptask_0.10
+profile:
+  prompt_lens:
+  - 32
+  - 64
+  - 128
+  - 256
+  - 512
+  - 1024
+  gen_tokens: 32
+  warmup: 1
+  reps: 3

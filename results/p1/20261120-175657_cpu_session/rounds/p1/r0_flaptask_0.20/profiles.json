@@ -1,0 +1,74 @@
+{
+  "flaptask_0.20": {
+    "device": "cpu",
+    "prompt_lens": [
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "gen_tokens": 32,
+    "warmup": 1,
+    "reps": 3,
+    "prefill": {
+      "32": {
+        "median_ms": 488.0389000172727,
+        "min_ms": 450.6868000025861,
+        "max_ms": 723.8538999808952
+      },
+      "64": {
+        "median_ms": 847.6697999867611,
+        "min_ms": 846.0843999637291,
+        "max_ms": 849.3099000188522
+      },
+      "128": {
+        "median_ms": 1536.0677000135183,
+        "min_ms": 1495.7673999597318,
+        "max_ms": 1538.4279999998398
+      },
+      "256": {
+        "median_ms": 2451.2680000043474,
+        "min_ms": 2439.301999984309,
+        "max_ms": 2464.1377000370994
+      },
+      "512": {
+        "median_ms": 4698.745200003032,
+        "min_ms": 4697.822499962058,
+        "max_ms": 4737.537599983625
+      },
+      "1024": {
+        "median_ms": 9311.702900042292,
+        "min_ms": 9304.286999977194,
+        "max_ms": 9315.085600013845
+      }
+    },
+    "generate": {
+      "prompt_len": 128,
+      "median_ms": 9536.255899991374,
+      "min_ms": 9510.20590000553,
+      "max_ms": 9553.618300007656,
+      "decode_ms_per_tok": 258.07058709605985,
+      "tokens_per_s": 3.355614649563771
+    },
+    "energy": null,
+    "weight_bytes": 5558001664,
+    "n_params": 1389500416,
+    "power_before": {
+      "battery_status": 2,
+      "on_ac_power": true,
+      "cpu_percent_performance": 87.0,
+      "cpu_frequency_mhz": 1697.0
+    },
+    "power_after": {
+      "battery_status": 2,
+      "on_ac_power": true,
+      "cpu_percent_performance": 57.0,
+      "cpu_frequency_mhz": 1935.0
+    },
+    "quantize": "none",
+    "torch_threads": 12,
+    "ppl_wikitext2_first_windows": null
+  }
+}

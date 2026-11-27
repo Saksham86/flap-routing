@@ -1,0 +1,24 @@
+# P4 (CPU, laptop): numerical verification of the nested llama.cpp runtime against HF (scripts/p4_verify_gguf.py).
+phase: p4
+run_name: verify_gguf
+seed: 0
+paths:
+  results_root: ${QACR_RESULTS_ROOT:-results}
+
+base:
+  path: HuggingFaceTB/SmolLM2-1.7B
+pool_path: data/p2/query_pool.parquet
+text_column: question_text
+questions_per_task: 2          # 8 tasks x 2 real questions (val split) ...
+max_len: 160
+random_lengths: [32, 96]       # ... + 2 random-token sequences
+ladder_run: ${QACR_LADDER_RUN}
+variants: [flapnest_0.10, flapnest_0.20, flapnest_0.35]
+models_dir: ${QACR_MODELS_DIR:-.deps/models}
+stem: smollm2-1.7b
+types: [q8_0, f16]
+bench: ${QACR_BENCH:-.deps/build/nested/bin/qacr-bench.exe}
+extra_path: [.deps/tools/llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/bin]   # libomp.dll (Windows build only)
+threads: 8
+min_top1_f16: 0.98             # f16 GGUF vs HF fp32 (bf16 weights stored as f16; different kernels)
+max_kl_f16: 0.01

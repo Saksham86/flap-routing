@@ -1,0 +1,2 @@
+variant,quantize,threads,ppl_subset,linear_weight_gb,n_params,weight_gb,decode_ms_per_tok,gen_tokens_per_s,prefill_ms_32,prefill_ms_64,prefill_ms_128,prefill_ms_256,prefill_ms_512,prefill_ms_1024
+none_0.00,none,12,,6.375,1711376384,6.375373840332031,259.3971677424927,3.397465159737688,451.1926000122912,834.4074999913573,1377.4745999835432,2697.6868000347167,4992.995900043752,10266.190299997106

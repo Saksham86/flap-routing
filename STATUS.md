@@ -1,6 +1,6 @@
 # STATUS
 
-_Last updated: 2026-11-17_
+_Last updated: 2026-11-27_
 
 ## Phase overview
 | Phase | State | Exit criterion met? |
@@ -9,12 +9,30 @@ _Last updated: 2026-11-17_
 | P1 FLAP port + ladder | **Done on the T4** (sweep, baselines, in-domain-calibrated plans). Laptop-CPU timings of October are INVALID/PRELIMINARY; a controlled session (`scripts/p1_cpu_session.py`) is ready to run | No: the CPU cost model is missing |
 | P2 Query pool + outcomes | **Done** on test (7 pruned variants) and on train/val for the router ladder (notebook 7c, outputs on Drive only) | Yes (headroom report in the mid-sem report) |
 | P3 Routers | **Run 1 done, negative** (below). **P3b** (pre-registered re-run) implemented and tested on branch `p3b-router-fix`, not run | No |
-| P4 Runtime + pipeline | Not started | — |
-| P5 Evaluation | Not started | — |
+| P4 Runtime + pipeline | **Nested runtime built** (llama.cpp b12273 + patch), verified on the laptop; Jetson measurement session ready (dry-run end to end) | No: needs the Nano session (live vs replay, acceptance check) |
+| P5 Evaluation | Jetson Nano tooling ready; waiting for: clean-commit ladder/export, Colab cell 7e, Nano session | — |
 | P6 Cascade | Query-level (offline) and token-level (CPU) cascades measured: neither saves cost | — |
 | P7 Ablations + thesis | Mid-sem report done (2026-10-21) | — |
 
 GPU-hours were not logged per run after P0; the run directories record start times.
+
+## P4/P5 — Jetson Nano 4 GB edge deployment (2026-11-27, branch `p3b-router-fix`, uncommitted)
+- Design and validity: `notes/jetson_plan.md`; your steps: `notes/jetson_runbook.md`; pre-registration change 3.
+- Nested runtime: one 8-bit (Q8_0) GGUF holds all four variants as prefix slices (1.82 GB vs 6.17 GB for separate
+  files); `third_party/llama.cpp/qacr-nested.patch` (8 files) + `qacr-bench`. Deployed ladder `flapnest_0.10/0.20/0.35`
+  (FLAP in-domain scores, MLP widths rounded to multiples of 64).
+- Dry runs on the laptop (uncommitted code, `.deps/scratch/`, not results):
+  - ladder: achieved ratios 0.0999 / 0.2001 / 0.3496; rounding changed 181 / 158 / 321 of ~170k kept channels;
+  - nested file == stand-alone pruned files, bit for bit (Q8_0 and F16), all variants;
+  - F16 nested vs HF fp32 with the plans: top-1 99.8–100%, KL ~1e-6 (the patch is exact);
+  - Q8_0 vs F16: KL 0.004 at positions > 0; Q8_0 llama.cpp vs HF fp16 on 175 MC test questions (unpruned): 64.6% vs
+    64.6%, same answer 97.1%;
+  - all 175 exported prompts match the P2 prompt hashes; all seven session steps run end to end.
+- Tests: full suite passes (new: `tests/test_nested.py`, `tests/test_jetson_power.py`, `tests/test_nano_session.py`).
+- Toolchain on the laptop (git-ignored `.deps/`): llama.cpp b12273 source, llvm-mingw 20261104, cmake 3.31.6 + ninja
+  (venv), sentencepiece 0.2.0 and py7zr 0.22.0 (venv).
+- Next: clean commit → official ladder / export / verify / query export / Q8_0 test scoring on the laptop; Colab cell 7e
+  (~5 GPU-h); Jetson setup and session (runbook); then P3b with the Jetson cost model.
 
 ## P3b — pre-registered router re-run (2026-11-17, branch `p3b-router-fix`)
 - Pre-registration: `notes/p3b_preregistration.md` (diagnosis of run 1, fixed changes, success criteria S1–S3).
@@ -146,7 +164,7 @@ GPU-hours were not logged per run after P0; the run directories record start tim
 - v1–v3 run the same way once P1 produces FLAP checkpoints (`variant.kind: flap`). Then build the outcome matrix and the **headroom report** (decision gate).
 
 ## Open issues / decisions
-- **Edge device** for latency/energy profiling: not chosen yet. Default assumption: the user's laptop CPU (Intel, 16 logical cores). Needed by P1 (profiling), not by P0.
+- **Edge device**: Waveshare Jetson Nano 4 GB (module type to be confirmed by `scripts/jetson_check.sh`). CPU inference with llama.cpp, 8-bit weights, nested runtime (notes/jetson_plan.md).
 - Venues unconfirmed for RouterBench, RouteLLM, RAP, ConsRoute; cite the arXiv versions until checked (see `thesis/related_work_notes.md`).
 - The proposal .docx still describes v1; the v2 rewrite is paused (pipeline diagram v2 already drawn).
 - The local machine's global site-packages has a broken `faker` pytest plugin and an old `requests`/`urllib3` combination. Both are harmless to us but explain the `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` flag.

@@ -1,0 +1,10 @@
+# P5 (CPU, laptop): router-overhead probe files for the Jetson (scripts/p5_export_router_probe.py).
+phase: p5
+run_name: export_router_probe
+seed: 0
+paths:
+  results_root: ${QACR_RESULTS_ROOT:-results}
+model: HuggingFaceTB/SmolLM2-1.7B
+pool_path: data/p2/query_pool.parquet
+models_dir: ${QACR_MODELS_DIR:-.deps/models}
+live_queries_file: nano_live.jsonl

@@ -1,0 +1,21 @@
+# P5: llama.cpp (Q8_0, nested runtime) MC outcomes + agreement with the HF outcome runs (scripts/p5_score_llamacpp.py).
+phase: p5
+run_name: score_llamacpp
+seed: 0
+paths:
+  results_root: ${QACR_RESULTS_ROOT:-results}
+models_dir: ${QACR_MODELS_DIR:-.deps/models}
+nested_file: smollm2-1.7b-nested-q8_0.gguf
+queries_file: test_mc.jsonl          # all MC test questions (scripts/p5_export_queries.py)
+live_queries_file: nano_live.jsonl   # the subset the Nano scores live
+variants: [flapnest_0.10, flapnest_0.20, flapnest_0.35]
+bench: ${QACR_BENCH:-.deps/build/nested/bin/qacr-bench.exe}
+extra_path: [.deps/tools/llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/bin]
+threads: 8
+n_ctx: 2048
+hf_outcomes:                         # HF fp16 test outcome runs of the SAME (aligned) variants, from Colab (fill in)
+  full: results/p2/20261021-105141_outcomes
+  flapnest_0.10: null
+  flapnest_0.20: null
+  flapnest_0.35: null
+laptop_llamacpp_run: null            # for --live: the laptop run of this script (results/p5/<run_id>_score_llamacpp)

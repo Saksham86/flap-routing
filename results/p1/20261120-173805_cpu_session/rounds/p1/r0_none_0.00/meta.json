@@ -1,0 +1,37 @@
+{
+  "run_id": "r0_none_0.00",
+  "phase": "p1",
+  "seed": 0,
+  "started": "2026-11-20T17:38:19",
+  "argv": [
+    "C:\\All my stuff\\Books\\Thesis\\flap-routing\\scripts\\p1_profile.py",
+    "--config",
+    "configs/p1_profile_cpu.yaml",
+    "--run-id",
+    "r0_none_0.00",
+    "--set",
+    "variants=[\"none_0.00\"]",
+    "--set",
+    "plans_dir=results/p1/20261021-125817_flap_taskcal/plans",
+    "--set",
+    "paths.results_root=results\\p1\\20261120-173805_cpu_session\\rounds",
+    "--set",
+    "profile.prompt_lens=[32, 64, 128, 256, 512, 1024]",
+    "--set",
+    "profile.gen_tokens=32",
+    "--set",
+    "profile.warmup=1",
+    "--set",
+    "profile.reps=3",
+    "--set",
+    "require_ac_power=true",
+    "--set",
+    "seed=0"
+  ],
+  "git": {
+    "commit": "e8e9ed84579a3362dd69ae23dd6cd9150c67f953",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "resumed": false
+}

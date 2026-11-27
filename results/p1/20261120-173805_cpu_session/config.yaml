@@ -1,0 +1,27 @@
+phase: p1
+run_name: cpu_session
+seed: 0
+paths:
+  results_root: results
+profile_config: configs/p1_profile_cpu.yaml
+plans_dir: results/p1/20261021-125817_flap_taskcal/plans
+variants:
+- none_0.00
+- flaptask_0.10
+- flaptask_0.20
+- flaptask_0.35
+rounds: 2
+require_ac_power: true
+threads: null
+drift_tolerance: 0.1
+profile:
+  prompt_lens:
+  - 32
+  - 64
+  - 128
+  - 256
+  - 512
+  - 1024
+  gen_tokens: 32
+  warmup: 1
+  reps: 3

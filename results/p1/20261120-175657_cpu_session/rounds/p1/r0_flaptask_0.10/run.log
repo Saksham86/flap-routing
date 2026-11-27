@@ -1,0 +1,3 @@
+2026-11-20 17:59:45 | INFO    | p1.profile | hardware: {'device': 'cpu', 'torch_threads': 12, 'processor': 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel', 'platform': 'Windows-11-10.0.26200-SP0', 'dtype': 'torch.float32'}
+2026-11-20 18:01:53 | INFO    | p1.profile | [flaptask_0.10] params=1.551B decode=243.3 ms/tok prefill={32: 585.1, 64: 784.8, 128: 1286.5, 256: 2468.1, 512: 4568.0, 1024: 8794.9} (128s)
+2026-11-20 18:01:53 | INFO    | p1.profile | done

@@ -1,0 +1,316 @@
+diff --git a/llama.cpp-b12273/examples/CMakeLists.txt b/llama.cpp-nested/examples/CMakeLists.txt
+index 39f802d..d0dfbe3 100644
+--- a/llama.cpp-b12273/examples/CMakeLists.txt
++++ b/llama.cpp-nested/examples/CMakeLists.txt
+@@ -28,6 +28,7 @@ else()
+     add_subdirectory(passkey)
+     add_subdirectory(retrieval)
+     add_subdirectory(simple)
++    add_subdirectory(qacr-bench)
+     add_subdirectory(simple-chat)
+     add_subdirectory(speculative)
+     add_subdirectory(speculative-simple)
+diff --git a/llama.cpp-b12273/include/llama.h b/llama.cpp-nested/include/llama.h
+index 428f51f..4aea142 100644
+--- a/llama.cpp-b12273/include/llama.h
++++ b/llama.cpp-nested/include/llama.h
+@@ -603,6 +603,15 @@ extern "C" {
+     LLAMA_API int32_t llama_model_n_embd_inp   (const struct llama_model * model);
+     LLAMA_API int32_t llama_model_n_embd_out   (const struct llama_model * model);
+     LLAMA_API int32_t llama_model_n_layer      (const struct llama_model * model);
++
++    // QACR nested variants (see llama-model.h). n_variants is 0 for an ordinary model.
++    // set_variant returns 0 on success; the variant applies to graphs built afterwards, so clear the memory
++    // (KV cache) between queries and disable graph reuse (env LLAMA_GRAPH_REUSE_DISABLE=1) when switching.
++    LLAMA_API int32_t llama_qacr_n_variants  (const struct llama_model * model);
++    LLAMA_API int32_t llama_qacr_get_variant (const struct llama_model * model);
++    LLAMA_API int32_t llama_qacr_set_variant (struct llama_model * model, int32_t variant);
++    LLAMA_API int32_t llama_qacr_variant_n_head(const struct llama_model * model, int32_t variant, int32_t il);
++    LLAMA_API int32_t llama_qacr_variant_n_ff  (const struct llama_model * model, int32_t variant, int32_t il);
+     LLAMA_API int32_t llama_model_n_layer_nextn(const struct llama_model * model);
+     LLAMA_API int32_t llama_model_n_head       (const struct llama_model * model);
+     LLAMA_API int32_t llama_model_n_head_kv    (const struct llama_model * model);
+diff --git a/llama.cpp-b12273/src/llama-graph.cpp b/llama.cpp-nested/src/llama-graph.cpp
+index 6ba7734..8f10316 100644
+--- a/llama.cpp-b12273/src/llama-graph.cpp
++++ b/llama.cpp-nested/src/llama-graph.cpp
+@@ -3063,6 +3063,12 @@ ggml_tensor * llm_graph_context::build_attn_mha(
+              int64_t   n_kv_max,
+                float   kq_scale,
+                  int   il) const {
++    // QACR nested variant: the cache holds all heads, the variant uses the first q->ne[1] of them.
++    // (Standard models never have more K/V heads than query heads.) Heads are dim 1 in every K/V layout.
++    if (q->ne[1] < k->ne[1]) {
++        k = ggml_view_4d(ctx0, k, k->ne[0], q->ne[1], k->ne[2], k->ne[3], k->nb[1], k->nb[2], k->nb[3], 0);
++        v = ggml_view_4d(ctx0, v, v->ne[0], q->ne[1], v->ne[2], v->ne[3], v->nb[1], v->nb[2], v->nb[3], 0);
++    }
+     const bool v_trans = v->nb[1] > v->nb[2];
+ 
+     // split the batch into streams if needed
+diff --git a/llama.cpp-b12273/src/llama-kv-cache.cpp b/llama.cpp-nested/src/llama-kv-cache.cpp
+index a1ec67e..5da0221 100644
+--- a/llama.cpp-b12273/src/llama-kv-cache.cpp
++++ b/llama.cpp-nested/src/llama-kv-cache.cpp
+@@ -1501,6 +1501,12 @@ ggml_tensor * llama_kv_cache::cpy_k(ggml_context * ctx, ggml_tensor * k_cur, ggm
+         k = ggml_reshape_2d(ctx, k, n_embd_gqa, kv_size*n_stream);
+     }
+ 
++    // QACR nested variant: fewer heads than the cache rows hold -> write the first n_embd_gqa columns
++    if (n_embd_gqa < k->ne[0]) {
++        GGML_ASSERT(n_stream == 1);
++        k = ggml_view_2d(ctx, k, n_embd_gqa, k->ne[1], k->nb[1], 0);
++    }
++
+     // store the current K values into the cache
+     return ggml_set_rows(ctx, k, k_cur, k_idxs);
+ }
+@@ -1537,6 +1543,12 @@ ggml_tensor * llama_kv_cache::cpy_v(ggml_context * ctx, ggml_tensor * v_cur, ggm
+             v = ggml_reshape_2d(ctx, v, n_embd_gqa, kv_size*n_stream);
+         }
+ 
++        // QACR nested variant (see cpy_k)
++        if (n_embd_gqa < v->ne[0]) {
++            GGML_ASSERT(n_stream == 1);
++            v = ggml_view_2d(ctx, v, n_embd_gqa, v->ne[1], v->nb[1], 0);
++        }
++
+         return ggml_set_rows(ctx, v, v_cur, v_idxs);
+     }
+ 
+diff --git a/llama.cpp-b12273/src/llama-model-loader.cpp b/llama.cpp-nested/src/llama-model-loader.cpp
+index 2cbee61..3082ed4 100644
+--- a/llama.cpp-b12273/src/llama-model-loader.cpp
++++ b/llama.cpp-nested/src/llama-model-loader.cpp
+@@ -1283,7 +1283,7 @@ struct ggml_tensor * llama_model_loader::create_tensor(
+         // tensors with "bias" suffix are always used with GGML_OP_ADD or GGML_OP_ADD_ID;
+         // embedded-adapter ".lora_a"/".lora_b" tensors are always used with GGML_OP_MUL_MAT_ID
+         ggml_op op;
+-        if (tn.suffix != nullptr && strcmp(tn.suffix, "bias") == 0) {
++        if (tn.suffix != nullptr && (strcmp(tn.suffix, "bias") == 0 || strncmp(tn.suffix, "bias_qacr", 9) == 0)) {
+             op = info.op == GGML_OP_MUL_MAT_ID ? GGML_OP_ADD_ID : GGML_OP_ADD;
+         } else if (hparams.router_layer >= 0 && tn.suffix != nullptr &&
+                 (strcmp(tn.suffix, "lora_a") == 0 || strcmp(tn.suffix, "lora_b") == 0)) {
+diff --git a/llama.cpp-b12273/src/llama-model.cpp b/llama.cpp-nested/src/llama-model.cpp
+index dbc91a1..e321fa2 100644
+--- a/llama.cpp-b12273/src/llama-model.cpp
++++ b/llama.cpp-nested/src/llama-model.cpp
+@@ -3584,6 +3584,36 @@ int32_t llama_model_n_layer(const llama_model * model) {
+     return model->hparams.n_layer();
+ }
+ 
++int32_t llama_qacr_n_variants(const llama_model * model) {
++    return model->qacr_n_variants;
++}
++
++int32_t llama_qacr_get_variant(const llama_model * model) {
++    return model->qacr_active;
++}
++
++int32_t llama_qacr_set_variant(llama_model * model, int32_t variant) {
++    if (variant < 0 || variant >= std::max(1, model->qacr_n_variants)) {
++        return -1;
++    }
++    model->qacr_active = variant;
++    return 0;
++}
++
++int32_t llama_qacr_variant_n_head(const llama_model * model, int32_t variant, int32_t il) {
++    if (model->qacr_n_variants == 0 || variant == 0) {
++        return model->hparams.n_head(il);
++    }
++    return model->qacr_n_head.at((size_t) variant * model->hparams.n_layer() + il);
++}
++
++int32_t llama_qacr_variant_n_ff(const llama_model * model, int32_t variant, int32_t il) {
++    if (model->qacr_n_variants == 0 || variant == 0) {
++        return model->hparams.n_ff(il);
++    }
++    return model->qacr_n_ff.at((size_t) variant * model->hparams.n_layer() + il);
++}
++
+ int32_t llama_model_n_layer_nextn(const llama_model * model) {
+     return model->hparams.n_layer_nextn;
+ }
+diff --git a/llama.cpp-b12273/src/llama-model.h b/llama.cpp-nested/src/llama-model.h
+index 9c0a51f..d721cb0 100644
+--- a/llama.cpp-b12273/src/llama-model.h
++++ b/llama.cpp-nested/src/llama-model.h
+@@ -925,6 +925,17 @@ struct llama_model {
+ 
+     std::vector<llama_layer> layers;
+ 
++    // QACR nested variants: a FLAP ladder stored as prefix slices of one (importance-permuted) weight set.
++    // qacr_n_variants == 0: ordinary model. Otherwise variant 0 is the full model and variant v > 0 keeps the first
++    // qacr_n_head[v*n_layer + il] heads and qacr_n_ff[v*n_layer + il] FFN channels of layer il, with its own
++    // compensation biases on attn_output and ffn_down. The active variant is read when a graph is built.
++    int32_t qacr_n_variants = 0;
++    int32_t qacr_active     = 0;
++    std::vector<int32_t>       qacr_n_head;
++    std::vector<int32_t>       qacr_n_ff;
++    std::vector<ggml_tensor *> qacr_wo_b;       // [n_variants * n_layer], nullptr for variant 0
++    std::vector<ggml_tensor *> qacr_ffn_down_b; // [n_variants * n_layer], nullptr for variant 0
++
+     //Dense linear projections for SentenceTransformers models like embeddinggemma
+     // For Sentence Transformers models structure see
+     // https://sbert.net/docs/sentence_transformer/usage/custom_models.html#structure-of-sentence-transformer-models
+diff --git a/llama.cpp-b12273/src/models/llama.cpp b/llama.cpp-nested/src/models/llama.cpp
+index 26d5496..a8d2276 100644
+--- a/llama.cpp-b12273/src/models/llama.cpp
++++ b/llama.cpp-nested/src/models/llama.cpp
+@@ -1,11 +1,65 @@
+ #include "models.h"
+ 
++#include "gguf.h"
++
++// QACR nested variants: suffixes of the per-variant compensation biases (variant 0 = full model has none)
++static const char * const QACR_BIAS_SUFFIX[] = {
++    nullptr, "bias_qacr1", "bias_qacr2", "bias_qacr3", "bias_qacr4", "bias_qacr5", "bias_qacr6", "bias_qacr7",
++};
++static constexpr int32_t QACR_MAX_VARIANTS = 8;
++
++static std::vector<int32_t> qacr_get_i32_arr(const gguf_context * ctx, const char * key, size_t n) {
++    const int64_t kid = gguf_find_key(ctx, key);
++    if (kid < 0 || gguf_get_kv_type(ctx, kid) != GGUF_TYPE_ARRAY || gguf_get_arr_type(ctx, kid) != GGUF_TYPE_INT32 ||
++            gguf_get_arr_n(ctx, kid) != n) {
++        throw std::runtime_error(std::string("QACR nested model: missing or malformed key ") + key);
++    }
++    const int32_t * data = (const int32_t *) gguf_get_arr_data(ctx, kid);
++    return std::vector<int32_t>(data, data + n);
++}
++
+ void llama_model_llama::load_arch_hparams(llama_model_loader & ml) {
+     uint32_t n_vocab = 0;
+     ml.get_key(LLM_KV_VOCAB_SIZE, n_vocab, false) || ml.get_arr_n(LLM_KV_TOKENIZER_LIST, n_vocab, false);
+ 
+     ml.get_key(LLM_KV_ATTENTION_LAYERNORM_RMS_EPS, hparams.f_norm_rms_eps);
+ 
++    // QACR nested variants (optional)
++    {
++        const int64_t kid = gguf_find_key(ml.metadata, "qacr.nested.n_variants");
++        if (kid >= 0) {
++            const int32_t nv = (int32_t) gguf_get_val_u32(ml.metadata, kid);
++            if (nv < 1 || nv > QACR_MAX_VARIANTS) {
++                throw std::runtime_error("QACR nested model: n_variants out of range");
++            }
++            if (hparams.n_expert != 0 || hparams.n_head() != hparams.n_head_kv()) {
++                throw std::runtime_error("QACR nested model: only dense multi-head-attention models are supported");
++            }
++            const size_t n = (size_t) nv * hparams.n_layer();
++            qacr_n_variants = nv;
++            qacr_n_head = qacr_get_i32_arr(ml.metadata, "qacr.nested.n_head", n);
++            qacr_n_ff   = qacr_get_i32_arr(ml.metadata, "qacr.nested.n_ff",   n);
++            for (int32_t v = 0; v < nv; ++v) {
++                for (uint32_t il = 0; il < hparams.n_layer(); ++il) {
++                    const int32_t h = qacr_n_head[(size_t) v*hparams.n_layer() + il];
++                    const int32_t f = qacr_n_ff  [(size_t) v*hparams.n_layer() + il];
++                    if (h < 1 || h > (int32_t) hparams.n_head(il) || f < 1 || f > (int32_t) hparams.n_ff(il) ||
++                            (v == 0 && (h != (int32_t) hparams.n_head(il) || f != (int32_t) hparams.n_ff(il)))) {
++                        throw std::runtime_error("QACR nested model: head/channel counts out of range");
++                    }
++                }
++            }
++            // stock tools (llama-perplexity, llama-bench, ...) can select a variant through the environment
++            if (const char * env = getenv("QACR_VARIANT")) {
++                const int32_t v = atoi(env);
++                if (v < 0 || v >= nv) {
++                    throw std::runtime_error("QACR_VARIANT out of range");
++                }
++                qacr_active = v;
++            }
++        }
++    }
++
+     if (hparams.n_expert == 8) {
+         switch (hparams.n_layer()) {
+             case 32: type = LLM_TYPE_8x7B; break;
+@@ -66,6 +120,17 @@ void llama_model_llama::load_arch_tensors(llama_model_loader &) {
+             layer.rope_freqs = create_tensor(tn(LLM_TENSOR_ROPE_FREQS, "weight", i), {n_rot/2}, TENSOR_NOT_REQUIRED | (i != 0 ? TENSOR_DUPLICATED : 0));
+         }
+ 
++        if (qacr_n_variants > 0) {
++            if (i == 0) {
++                qacr_wo_b.assign((size_t) qacr_n_variants * n_layer, nullptr);
++                qacr_ffn_down_b.assign((size_t) qacr_n_variants * n_layer, nullptr);
++            }
++            for (int32_t v = 1; v < qacr_n_variants; ++v) {
++                qacr_wo_b      [(size_t) v*n_layer + i] = create_tensor(tn(LLM_TENSOR_ATTN_OUT, QACR_BIAS_SUFFIX[v], i), {n_embd}, 0);
++                qacr_ffn_down_b[(size_t) v*n_layer + i] = create_tensor(tn(LLM_TENSOR_FFN_DOWN, QACR_BIAS_SUFFIX[v], i), {n_embd}, 0);
++            }
++        }
++
+         if (n_expert == 0) {
+             layer.ffn_gate = create_tensor(tn(LLM_TENSOR_FFN_GATE, "weight", i), {n_embd,   n_ff}, 0);
+             layer.ffn_down = create_tensor(tn(LLM_TENSOR_FFN_DOWN, "weight", i), {  n_ff, n_embd}, 0);
+@@ -123,11 +188,39 @@ llama_model_llama::graph<embed>::graph(const llm_graph_params & params) : llm_gr
+ 
+     ggml_tensor * inp_out_ids = build_inp_out_ids();
+ 
++    // QACR nested variant: active variant v > 0 uses prefix slices of the full weights (views, no copies)
++    const int32_t qacr_v = model.qacr_n_variants > 0 ? model.qacr_active : 0;
++
+     for (int il = 0; il < n_layer; ++il) {
+         res->t_layer_inp[il] = inpL;
+ 
+         ggml_tensor * inpSA = inpL;
+ 
++        llama_layer layer = model.layers[il];
++        int64_t n_head_l    = n_head;
++        int64_t n_head_kv_l = n_head_kv;
++        if (qacr_v > 0) {
++            GGML_ASSERT(layer.wqkv == nullptr && layer.ffn_gate_inp == nullptr);
++            const size_t  idx = (size_t) qacr_v*n_layer + il;
++            const int64_t h   = model.qacr_n_head[idx];
++            const int64_t f   = model.qacr_n_ff[idx];
++            const int64_t nq  = h*n_embd_head;
++            n_head_l    = h;
++            n_head_kv_l = h;
++            // rows of q/k/v and gate/up are output channels: the first rows are a contiguous prefix
++            layer.wq       = ggml_view_2d(ctx0, layer.wq,       layer.wq->ne[0],       nq, layer.wq->nb[1],       0);
++            layer.wk       = ggml_view_2d(ctx0, layer.wk,       layer.wk->ne[0],       nq, layer.wk->nb[1],       0);
++            layer.wv       = ggml_view_2d(ctx0, layer.wv,       layer.wv->ne[0],       nq, layer.wv->nb[1],       0);
++            layer.ffn_gate = ggml_view_2d(ctx0, layer.ffn_gate, layer.ffn_gate->ne[0], f,  layer.ffn_gate->nb[1], 0);
++            layer.ffn_up   = ggml_view_2d(ctx0, layer.ffn_up,   layer.ffn_up->ne[0],   f,  layer.ffn_up->nb[1],   0);
++            // attn_output / ffn_down: the first input columns of every row (strided rows; block-aligned widths)
++            GGML_ASSERT(nq % ggml_blck_size(layer.wo->type) == 0 && f % ggml_blck_size(layer.ffn_down->type) == 0);
++            layer.wo       = ggml_view_2d(ctx0, layer.wo,       nq, layer.wo->ne[1],       layer.wo->nb[1],       0);
++            layer.ffn_down = ggml_view_2d(ctx0, layer.ffn_down, f,  layer.ffn_down->ne[1], layer.ffn_down->nb[1], 0);
++            layer.wo_b       = model.qacr_wo_b[idx];
++            layer.ffn_down_b = model.qacr_ffn_down_b[idx];
++        }
++
+         // norm
+         cur = build_norm(inpL,
+                 model.layers[il].attn_norm, NULL,
+@@ -137,8 +230,8 @@ llama_model_llama::graph<embed>::graph(const llm_graph_params & params) : llm_gr
+         // self-attention
+         {
+             // compute Q and K and RoPE them
+-            auto [Qcur, Kcur, Vcur] = build_qkv(model.layers[il], cur,
+-                    n_embd_head, n_head, n_head_kv, il);
++            auto [Qcur, Kcur, Vcur] = build_qkv(layer, cur,
++                    n_embd_head, n_head_l, n_head_kv_l, il);
+ 
+             Qcur = build_rope(Qcur, inp_pos, il);
+             Kcur = build_rope(Kcur, inp_pos, il);
+@@ -155,7 +248,7 @@ llama_model_llama::graph<embed>::graph(const llm_graph_params & params) : llm_gr
+                 cb(Kcur, "Kcur_normed", il);
+             }
+             cur = build_attn(inp_attn,
+-                    model.layers[il].wo, model.layers[il].wo_b, model.layers[il].wo_s,
++                    layer.wo, layer.wo_b, layer.wo_s,
+                     Qcur, Kcur, Vcur, nullptr, nullptr, nullptr, kq_scale, il);
+             cb(cur, "attn_out", il);
+         }
+@@ -175,9 +268,9 @@ llama_model_llama::graph<embed>::graph(const llm_graph_params & params) : llm_gr
+             cb(cur, "ffn_norm", il);
+ 
+             cur = build_ffn(cur,
+-                    model.layers[il].ffn_up,   model.layers[il].ffn_up_b,   model.layers[il].ffn_up_s,
+-                    model.layers[il].ffn_gate, model.layers[il].ffn_gate_b, model.layers[il].ffn_gate_s,
+-                    model.layers[il].ffn_down, model.layers[il].ffn_down_b, model.layers[il].ffn_down_s,
++                    layer.ffn_up,   layer.ffn_up_b,   layer.ffn_up_s,
++                    layer.ffn_gate, layer.ffn_gate_b, layer.ffn_gate_s,
++                    layer.ffn_down, layer.ffn_down_b, layer.ffn_down_s,
+                     NULL,
+                     LLM_FFN_SILU, LLM_FFN_PAR, il);
+             cb(cur, "ffn_out", il);

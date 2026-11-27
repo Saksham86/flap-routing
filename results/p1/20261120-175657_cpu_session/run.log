@@ -1,0 +1,14 @@
+2026-11-20 17:57:11 | INFO    | p1.cpu_session | schedule: [(0, 'none_0.00'), (0, 'flaptask_0.10'), (0, 'flaptask_0.20'), (0, 'flaptask_0.35'), (1, 'flaptask_0.35'), (1, 'flaptask_0.20'), (1, 'flaptask_0.10'), (1, 'none_0.00')]
+2026-11-20 17:59:31 | INFO    | p1.cpu_session | [r0_none_0.00] done in 140s
+2026-11-20 18:01:55 | INFO    | p1.cpu_session | [r0_flaptask_0.10] done in 144s
+2026-11-20 18:04:34 | INFO    | p1.cpu_session | [r0_flaptask_0.20] done in 158s
+2026-11-20 18:06:50 | INFO    | p1.cpu_session | [r0_flaptask_0.35] done in 137s
+2026-11-20 18:09:05 | INFO    | p1.cpu_session | [r1_flaptask_0.35] done in 135s
+2026-11-20 18:11:41 | INFO    | p1.cpu_session | [r1_flaptask_0.20] done in 156s
+2026-11-20 18:14:35 | INFO    | p1.cpu_session | [r1_flaptask_0.10] done in 174s
+2026-11-20 18:17:23 | INFO    | p1.cpu_session | [r1_none_0.00] done in 168s
+2026-11-20 18:17:23 | INFO    | p1.cpu_session | [none_0.00] decode 278.1 ms/tok, prefill {'32': 539, '64': 932, '128': 1567, '256': 2843, '512': 5502, '1024': 11112}, max drift 0.310
+2026-11-20 18:17:23 | INFO    | p1.cpu_session | [flaptask_0.10] decode 262.7 ms/tok, prefill {'32': 636, '64': 859, '128': 1449, '256': 2576, '512': 4924, '1024': 9563}, max drift 0.224
+2026-11-20 18:17:23 | INFO    | p1.cpu_session | [flaptask_0.20] decode 257.8 ms/tok, prefill {'32': 473, '64': 849, '128': 1515, '256': 2455, '512': 4687, '1024': 9303}, max drift 0.062
+2026-11-20 18:17:23 | INFO    | p1.cpu_session | [flaptask_0.35] decode 223.0 ms/tok, prefill {'32': 397, '64': 695, '128': 1185, '256': 2069, '512': 3882, '1024': 7670}, max drift 0.047
+2026-11-20 18:17:23 | INFO    | p1.cpu_session | session PRELIMINARY (drift above tolerance)

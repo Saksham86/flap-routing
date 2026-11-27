@@ -1,0 +1,18 @@
+# P4 (CPU, laptop): GGUF export of the nested ladder for llama.cpp on the Jetson Nano (notes/jetson_plan.md).
+phase: p4
+run_name: export_gguf
+seed: 0
+paths:
+  results_root: ${QACR_RESULTS_ROOT:-results}
+
+ladder_run: ${QACR_LADDER_RUN}          # results/p1/<run_id>_nested_ladder (clean-commit run)
+variants: [flapnest_0.10, flapnest_0.20, flapnest_0.35]
+base:
+  path: HuggingFaceTB/SmolLM2-1.7B
+  revision: null
+  dtype: bfloat16                       # the checkpoint's own dtype: the permutation is exact
+llama_src: .deps/src/llama.cpp-b12273   # pinned tag b12273 (converter + gguf-py)
+models_dir: ${QACR_MODELS_DIR:-.deps/models}
+stem: smollm2-1.7b
+outtypes: [q8_0, f16]                   # q8_0 deployed on the Nano; f16 only for the laptop numerical check
+delete_hf_checkpoint: true

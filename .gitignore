@@ -21,3 +21,8 @@ results/**/scratch/
 
 # Third-party downloads (RouterBench pickle etc.)
 .cache/
+.deps/
+
+# Jetson: llama.cpp build inside the container; host state is copied into each session's run dir
+.deps-nano/
+jetson/host_state.json
