@@ -1,0 +1,8 @@
+2026-11-30 16:39:25 | INFO    | p5_export | [arc_easy] 475 questions, prompt-hash mismatches 0, ctx tokens median 22 max 124
+2026-11-30 16:39:37 | INFO    | p5_export | [arc_challenge] 235 questions, prompt-hash mismatches 0, ctx tokens median 28 max 95
+2026-11-30 16:40:03 | INFO    | p5_export | [hellaswag] 800 questions, prompt-hash mismatches 0, ctx tokens median 51 max 99
+2026-11-30 16:40:18 | INFO    | p5_export | [winogrande] 254 questions, prompt-hash mismatches 0, ctx tokens median 16 max 32
+2026-11-30 16:40:35 | INFO    | p5_export | [piqa] 367 questions, prompt-hash mismatches 0, ctx tokens median 13 max 33
+2026-11-30 16:40:51 | INFO    | p5_export | [boolq] 654 questions, prompt-hash mismatches 0, ctx tokens median 132 max 784
+2026-11-30 16:43:21 | INFO    | p5_export | [mmlu] 800 questions, prompt-hash mismatches 0, ctx tokens median 92 max 1026
+2026-11-30 16:43:22 | INFO    | p5_export | wrote 3585 questions to C:\All my stuff\Books\Thesis\flap-routing\.deps\models\test_mc.jsonl (prompt-hash mismatches: 0)

@@ -1,0 +1,9 @@
+phase: p5
+run_name: export_router_probe
+seed: 0
+paths:
+  results_root: results
+model: HuggingFaceTB/SmolLM2-1.7B
+pool_path: data/p2/query_pool.parquet
+models_dir: .deps/models
+live_queries_file: nano_live.jsonl

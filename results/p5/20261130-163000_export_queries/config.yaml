@@ -1,0 +1,21 @@
+phase: p5
+run_name: export_queries
+seed: 2026
+paths:
+  results_root: results
+tokenizer: HuggingFaceTB/SmolLM2-1.7B
+pool_path: data/p2/query_pool.parquet
+hash_reference: results/p2/20261021-105141_outcomes
+tasks:
+- arc_easy
+- arc_challenge
+- hellaswag
+- winogrande
+- piqa
+- boolq
+- mmlu
+selection:
+  split: test
+  per_task: 10
+name: nano_live
+models_dir: .deps/models

@@ -1,0 +1,50 @@
+{
+  "file": "C:\\All my stuff\\Books\\Thesis\\flap-routing\\.deps\\models\\test_mc.jsonl",
+  "n": 3585,
+  "bad_prompt_hash": 0,
+  "per_task": {
+    "arc_easy": {
+      "n": 475,
+      "bad_prompt_hash": 0,
+      "ctx_tokens_median": 22.0,
+      "ctx_tokens_max": 124
+    },
+    "arc_challenge": {
+      "n": 235,
+      "bad_prompt_hash": 0,
+      "ctx_tokens_median": 28.0,
+      "ctx_tokens_max": 95
+    },
+    "hellaswag": {
+      "n": 800,
+      "bad_prompt_hash": 0,
+      "ctx_tokens_median": 51.0,
+      "ctx_tokens_max": 99
+    },
+    "winogrande": {
+      "n": 254,
+      "bad_prompt_hash": 0,
+      "ctx_tokens_median": 16.0,
+      "ctx_tokens_max": 32
+    },
+    "piqa": {
+      "n": 367,
+      "bad_prompt_hash": 0,
+      "ctx_tokens_median": 13.0,
+      "ctx_tokens_max": 33
+    },
+    "boolq": {
+      "n": 654,
+      "bad_prompt_hash": 0,
+      "ctx_tokens_median": 131.5,
+      "ctx_tokens_max": 784
+    },
+    "mmlu": {
+      "n": 800,
+      "bad_prompt_hash": 0,
+      "ctx_tokens_median": 92.0,
+      "ctx_tokens_max": 1026
+    }
+  },
+  "hash_reference": "results/p2/20261021-105141_outcomes"
+}

@@ -1,0 +1,21 @@
+phase: p4
+run_name: export_gguf
+seed: 0
+paths:
+  results_root: results
+ladder_run: results/p1/20261128-043630_nested_ladder
+variants:
+- flapnest_0.10
+- flapnest_0.20
+- flapnest_0.35
+base:
+  path: HuggingFaceTB/SmolLM2-1.7B
+  revision: null
+  dtype: bfloat16
+llama_src: .deps/src/llama.cpp-b12273
+models_dir: .deps/models
+stem: smollm2-1.7b
+outtypes:
+- q8_0
+- f16
+delete_hf_checkpoint: true

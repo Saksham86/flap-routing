@@ -1,0 +1,50 @@
+{
+  "file": "C:\\All my stuff\\Books\\Thesis\\flap-routing\\.deps\\models\\nano_live.jsonl",
+  "n": 70,
+  "bad_prompt_hash": 0,
+  "per_task": {
+    "arc_easy": {
+      "n": 10,
+      "bad_prompt_hash": 0,
+      "ctx_tokens_median": 22.0,
+      "ctx_tokens_max": 53
+    },
+    "arc_challenge": {
+      "n": 10,
+      "bad_prompt_hash": 0,
+      "ctx_tokens_median": 24.0,
+      "ctx_tokens_max": 51
+    },
+    "hellaswag": {
+      "n": 10,
+      "bad_prompt_hash": 0,
+      "ctx_tokens_median": 60.0,
+      "ctx_tokens_max": 83
+    },
+    "winogrande": {
+      "n": 10,
+      "bad_prompt_hash": 0,
+      "ctx_tokens_median": 18.0,
+      "ctx_tokens_max": 26
+    },
+    "piqa": {
+      "n": 10,
+      "bad_prompt_hash": 0,
+      "ctx_tokens_median": 13.0,
+      "ctx_tokens_max": 18
+    },
+    "boolq": {
+      "n": 10,
+      "bad_prompt_hash": 0,
+      "ctx_tokens_median": 114.5,
+      "ctx_tokens_max": 283
+    },
+    "mmlu": {
+      "n": 10,
+      "bad_prompt_hash": 0,
+      "ctx_tokens_median": 71.0,
+      "ctx_tokens_max": 119
+    }
+  },
+  "hash_reference": "results/p2/20261021-105141_outcomes"
+}

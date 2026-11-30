@@ -1,0 +1,20 @@
+{"kind":"meta","model":"C:\\All my stuff\\Books\\Thesis\\flap-routing\\.deps\\models\\smollm2-1.7b-flapnest_0.20-f16.gguf","n_variants":0,"n_vocab":49152,"threads":8,"n_ctx":2048,"flash":true,"repack":false,"load_ms":1249.761,"t_load0":1796036355.934897,"t_load1":1796036357.184658,"rss_before_kb":-1,"rss_after_load_kb":-1,"model_size_bytes":2778734592,"graph_reuse_disabled":true,"system":"CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | "}
+{"kind":"logits","variant":0,"seq":0,"n":31,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":1,"n":22,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":2,"n":8,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":3,"n":12,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":4,"n":9,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":5,"n":11,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":6,"n":39,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":7,"n":34,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":8,"n":68,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":9,"n":57,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":10,"n":16,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":11,"n":31,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":12,"n":2,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":13,"n":9,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":14,"n":25,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":15,"n":18,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":16,"n":32,"n_vocab":49152}
+{"kind":"logits","variant":0,"seq":17,"n":96,"n_vocab":49152}
+{"kind":"end","rc":0,"vm_hwm_kb":-1,"vm_rss_kb":-1}

@@ -1,0 +1,87 @@
+{
+  "ladder_run": "results/p1/20261128-043630_nested_ladder",
+  "llama_src": ".deps/src/llama.cpp-b12273",
+  "variants": [
+    "flapnest_0.10",
+    "flapnest_0.20",
+    "flapnest_0.35"
+  ],
+  "files": {
+    "smollm2-1.7b-perm-q8_0.gguf": {
+      "bytes": 1820414144,
+      "sha256": "7e1d5c0b7790d9afd81449ddafa5cdb7e6341aed9388283afca0287539f9b32f"
+    },
+    "smollm2-1.7b-nested-q8_0.gguf": {
+      "bytes": 1821603296,
+      "sha256": "61466c70a9a25b65bccf2939ccefbce74a08646a2f0f082d2098e44121ee02e3"
+    },
+    "smollm2-1.7b-flapnest_0.10-q8_0.gguf": {
+      "bytes": 1649933280,
+      "sha256": "e8d1b45dbc457610ab660437bd6d29948baa97ba45b1178daf9f1ffe0008931a"
+    },
+    "smollm2-1.7b-flapnest_0.20-q8_0.gguf": {
+      "bytes": 1478360032,
+      "sha256": "881d947ac1d328e2aa456b036e42fa681c9e6d56688c6b94bb24b04d5933b147"
+    },
+    "smollm2-1.7b-flapnest_0.35-q8_0.gguf": {
+      "bytes": 1222532064,
+      "sha256": "65f4030517be86a62e9bc9f4823c8258fa8e95ad1b4c0908dd50c3c86f834c41"
+    },
+    "smollm2-1.7b-perm-f16.gguf": {
+      "bytes": 3424735424,
+      "sha256": "4dd5ab9fc74b0c6721c281962f13abf8557cbd6d0602560ba9a4cf47ef95687f"
+    },
+    "smollm2-1.7b-nested-f16.gguf": {
+      "bytes": 3425924576,
+      "sha256": "99be0882664b4d2460b64c34a8c45ed8d339cf844df1f02947fe5b81c49fd126"
+    },
+    "smollm2-1.7b-flapnest_0.10-f16.gguf": {
+      "bytes": 3103480800,
+      "sha256": "7109c1b52eafae1ce3cd0bf38928061f4bb144a8cab91a510145594717a817f5"
+    },
+    "smollm2-1.7b-flapnest_0.20-f16.gguf": {
+      "bytes": 2780519392,
+      "sha256": "f1f8f13e28b501be93a5fcc77d5349d3eaec575ed90ceaa691e23b1ded10eea3"
+    },
+    "smollm2-1.7b-flapnest_0.35-f16.gguf": {
+      "bytes": 2298960864,
+      "sha256": "76c57c698300fd2be974aa48ebeada9f672b7a0b6543dc9fd78bf066fff31706"
+    }
+  },
+  "nested_q8_0": {
+    "n_variants": 4,
+    "names": [
+      "full",
+      "flapnest_0.10",
+      "flapnest_0.20",
+      "flapnest_0.35"
+    ]
+  },
+  "nested_f16": {
+    "n_variants": 4,
+    "names": [
+      "full",
+      "flapnest_0.10",
+      "flapnest_0.20",
+      "flapnest_0.35"
+    ]
+  },
+  "ladder_table": {
+    "full": {
+      "model_bytes": 1820414144,
+      "n_params": 1711376384
+    },
+    "flapnest_0.10": {
+      "model_bytes": 1649933280,
+      "n_params": 1550649344
+    },
+    "flapnest_0.20": {
+      "model_bytes": 1478360032,
+      "n_params": 1389168640
+    },
+    "flapnest_0.35": {
+      "model_bytes": 1222532064,
+      "n_params": 1148389376
+    }
+  }
+}

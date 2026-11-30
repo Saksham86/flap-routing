@@ -1,0 +1,30 @@
+phase: p4
+run_name: verify_gguf
+seed: 0
+paths:
+  results_root: results
+base:
+  path: HuggingFaceTB/SmolLM2-1.7B
+pool_path: data/p2/query_pool.parquet
+text_column: question_text
+questions_per_task: 2
+max_len: 160
+random_lengths:
+- 32
+- 96
+ladder_run: results/p1/20261128-043630_nested_ladder
+variants:
+- flapnest_0.10
+- flapnest_0.20
+- flapnest_0.35
+models_dir: .deps/models
+stem: smollm2-1.7b
+types:
+- q8_0
+- f16
+bench: .deps/build/nested/bin/qacr-bench.exe
+extra_path:
+- .deps/tools/llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/bin
+threads: 8
+min_top1_f16: 0.98
+max_kl_f16: 0.01

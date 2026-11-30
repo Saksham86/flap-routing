@@ -1,0 +1,8 @@
+2026-11-30 16:36:04 | INFO    | p5_export | [arc_easy] 10 questions, prompt-hash mismatches 0, ctx tokens median 22 max 53
+2026-11-30 16:36:14 | INFO    | p5_export | [arc_challenge] 10 questions, prompt-hash mismatches 0, ctx tokens median 24 max 51
+2026-11-30 16:36:34 | INFO    | p5_export | [hellaswag] 10 questions, prompt-hash mismatches 0, ctx tokens median 60 max 83
+2026-11-30 16:36:47 | INFO    | p5_export | [winogrande] 10 questions, prompt-hash mismatches 0, ctx tokens median 18 max 26
+2026-11-30 16:36:58 | INFO    | p5_export | [piqa] 10 questions, prompt-hash mismatches 0, ctx tokens median 13 max 18
+2026-11-30 16:37:09 | INFO    | p5_export | [boolq] 10 questions, prompt-hash mismatches 0, ctx tokens median 114 max 283
+2026-11-30 16:37:41 | INFO    | p5_export | [mmlu] 10 questions, prompt-hash mismatches 0, ctx tokens median 71 max 119
+2026-11-30 16:37:41 | INFO    | p5_export | wrote 70 questions to C:\All my stuff\Books\Thesis\flap-routing\.deps\models\nano_live.jsonl (prompt-hash mismatches: 0)
