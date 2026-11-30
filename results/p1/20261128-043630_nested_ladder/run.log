@@ -1,0 +1,4 @@
+2026-11-28 04:36:48 | INFO    | p1_nested | flapnest_0.10: achieved ratio 0.0999 (requested 0.10), rounding +101 / -80 channels, min heads 15, min channels 4672
+2026-11-28 04:36:48 | INFO    | p1_nested | flapnest_0.20: achieved ratio 0.2001 (requested 0.20), rounding +52 / -106 channels, min heads 10, min channels 3904
+2026-11-28 04:36:48 | INFO    | p1_nested | flapnest_0.35: achieved ratio 0.3496 (requested 0.35), rounding +198 / -123 channels, min heads 5, min channels 2816
+2026-11-28 04:36:48 | INFO    | p1_nested | done: results\p1\20261128-043630_nested_ladder

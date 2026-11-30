@@ -1,0 +1,18 @@
+phase: p1
+run_name: nested_ladder
+seed: 0
+paths:
+  results_root: results
+  plans_export: null
+base:
+  path: HuggingFaceTB/SmolLM2-1.7B
+  revision: null
+  dtype: float16
+scores: results/p1/20261021-125817_flap_taskcal/scores.safetensors
+tag: flapnest
+ratios:
+- 0.1
+- 0.2
+- 0.35
+multiple: 64
+ratio_tolerance: 0.01

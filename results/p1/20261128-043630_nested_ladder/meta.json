@@ -1,0 +1,17 @@
+{
+  "run_id": "20261128-043630_nested_ladder",
+  "phase": "p1",
+  "seed": 0,
+  "started": "2026-11-28T04:36:30",
+  "argv": [
+    "scripts/p1_nested_ladder.py",
+    "--config",
+    "configs/p1_nested_ladder.yaml"
+  ],
+  "git": {
+    "commit": "b828912054ce3ea16bbedb67a96687e97af482bc",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "resumed": false
+}
